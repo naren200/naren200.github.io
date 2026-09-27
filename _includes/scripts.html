@@ -136,13 +136,16 @@ $(function () {
 
 
 <script>   
-   //Button for the scroll Down
-  document.querySelector('.scroll-down-btn').addEventListener('click', function() {
+   // Single source of truth for the hero's "scroll one screen down" motion.
+   // Both the Scroll Down button and the "View work" CTA use this exact distance.
+  function heroScrollDown() {
       window.scrollBy({
           top: window.innerHeight - 50, // Scroll down one full window height
           behavior: 'smooth' // Smooth scroll
       });
-  });
+  }
+  // "View work" wires heroScrollDown() via an inline onclick in the markup.
+  document.querySelector('.scroll-down-btn').addEventListener('click', heroScrollDown);
   // Event listener for hiding the button on scroll
   window.addEventListener('scroll', function() {
     var scrollPos = window.scrollY || window.pageYOffset; // Current scroll position

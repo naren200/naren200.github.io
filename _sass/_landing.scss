@@ -80,7 +80,7 @@ html.js .connect-chamada {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.live-dot { animation: none; }
+	.live-dot, .lw-now::before { animation: none; }
 	.about-me-page-heading::after,
 	.experience-page-heading::after,
 	.project-page-heading::after,
@@ -626,14 +626,15 @@ footer i:hover {
 	position: relative;
 	max-width: 1080px;
 	margin: 0 auto;
-	padding: 4px 24px 4px 58px;
+	/* left gutter now holds the duration-mass axis + the spine */
+	padding: 4px 24px 4px 132px;
 	font-family: "San Francisco", sans-serif;
 }
 /* the spine — brighter near "now", fading into the past */
 .lw-timeline::before {
 	content: "";
 	position: absolute;
-	left: 26px;
+	left: 100px;
 	top: 30px;
 	bottom: 30px;
 	width: 2px;
@@ -645,12 +646,13 @@ footer i:hover {
 	margin-bottom: 22px;
 }
 /* node dot sits ON the spine, centered on the logo row */
-/* timeline padding-left 58px, spine center at 27px → dot/tick offsets below place them ON the spine */
+/* timeline padding-left 132px, spine center at 101px → dot/tick offsets below place them ON the spine */
 .lw-item::before {
 	content: "";
 	position: absolute;
-	left: -37px;
-	top: 34px;
+	left: -38px;
+	top: 50%;
+	transform: translateY(-50%);
 	width: 13px;
 	height: 13px;
 	border-radius: 50%;
@@ -658,17 +660,78 @@ footer i:hover {
 	border: 2px solid rgba(78,161,255,.5);
 	z-index: 3;
 }
-/* short connector tick from spine to card */
+/* short connector tick from spine to card — centered on the card, in line with the axis bar */
 .lw-item::after {
 	content: "";
 	position: absolute;
-	left: -31px;
-	top: 39px;
-	width: 31px;
+	left: -32px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 32px;
 	height: 2px;
 	background: rgba(78,161,255,.25);
 	z-index: 1;
 }
+
+/* ---- left time-axis: the bar IS the period. start (top) → end (bottom), length ∝ months ---- */
+.lw-axis {
+	position: absolute;
+	left: -132px;
+	top: 0;
+	bottom: 0;
+	width: 88px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;   /* rail sits at the card's vertical middle, never floating at the top */
+	gap: 5px;
+	z-index: 2;
+	text-align: center;
+}
+.lw-period {
+	font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	line-height: 1.2;
+}
+/* newer (top) reads strong; older (bottom) fades into the past */
+.lw-period--end   { color: #dbe6f5; }                 /* top = latest → brightest */
+.lw-period--start { color: rgba(133,146,166,.6); }    /* bottom = oldest → faded */
+.lw-present .lw-period--end { color: var(--accent); }
+/* the mass bar spans start→end; its length carries the duration */
+.lw-mass {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	height: var(--mass-h, 10px);   /* box hugs the bar so start/end labels bracket it snugly */
+	min-height: 10px;
+	width: 100%;
+	transition: height .2s ease;
+}
+.lw-bar {
+	width: 7px;
+	height: 100%;
+	border-radius: 7px;
+	background: linear-gradient(180deg, rgba(78,161,255,.75), rgba(78,161,255,.14));
+	box-shadow: inset 0 0 0 1px rgba(78,161,255,.18);
+}
+.lw-present .lw-bar {
+	background: linear-gradient(180deg, var(--accent), rgba(78,161,255,.28));
+	box-shadow: 0 0 14px rgba(78,161,255,.45), inset 0 0 0 1px rgba(78,161,255,.4);
+}
+.lw-months {
+	margin-top: 2px;
+	font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: var(--muted, #8592a6);
+	white-space: nowrap;
+}
+.lw-present .lw-months { color: var(--accent); }
 .lw-present::before {
 	border-color: var(--accent);
 	background: var(--accent);
@@ -742,7 +805,8 @@ footer i:hover {
 	height: 6px;
 	border-radius: 50%;
 	background: var(--accent);
-	box-shadow: 0 0 8px var(--accent);
+	/* same live "signal" pulse as the hero .live-dot, so the NOW badge reads as a live status */
+	animation: signal-ping 2.4s ease-out infinite;
 }
 
 .lw-bullets {
@@ -810,16 +874,39 @@ footer i:hover {
 .lw-small .lw-company { font-size: 13px; }
 .lw-small .lw-bullets { margin-top: 8px; gap: 5px; }
 .lw-small .lw-bullets li { font-size: 13px; color: var(--muted, #8592a6); }
-.lw-small::before { top: 22px; width: 11px; height: 11px; border-color: rgba(133,146,166,.5); }
-.lw-small::after { top: 27px; background: var(--hairline); }
+.lw-small::before { width: 11px; height: 11px; border-color: rgba(133,146,166,.5); }
+.lw-small::after { background: var(--hairline); }
 
 @media (max-width: 640px) {
 	/* padding-left 34px, spine center at 15px */
 	.lw-timeline { padding-left: 34px; }
 	.lw-timeline::before { left: 14px; }
-	.lw-item::before { left: -25px; }
-	.lw-item::after { left: -19px; width: 19px; }
+	/* on mobile the axis docks inline at the card top, so pin the node/tick back to that row (not the card's vertical middle) */
+	.lw-item::before { left: -25px; top: 22px; transform: none; }
+	.lw-item::after { left: -19px; width: 19px; top: 27px; transform: none; }
 	.lw-hero .lw-title { font-size: 19px; }
+	/* mass axis can't live in the (now tiny) gutter — dock it inline above the card as a horizontal bar */
+	.lw-axis {
+		position: static;
+		width: auto;
+		flex-direction: row;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 10px;
+	}
+	.lw-mass {
+		height: auto;
+		width: 92px;                /* MAX_BAR becomes horizontal length on mobile */
+		justify-content: flex-start;
+	}
+	.lw-bar {
+		width: var(--mass-h, 10px); /* same var, now mapped to horizontal length */
+		height: 7px;
+		background: linear-gradient(90deg, rgba(78,161,255,.75), rgba(78,161,255,.14));
+	}
+	.lw-present .lw-bar {
+		background: linear-gradient(90deg, var(--accent), rgba(78,161,255,.28));
+	}
 }
 
   // Default heading size for smaller screens
@@ -918,9 +1005,23 @@ footer i:hover {
 	justify-content: center;
   }
   
+  /* real grid (not Bootstrap masonry) so every card in a row is equal height */
   .card-columns{
 	max-width: 1440px;
-	
+	column-count: initial;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.5rem;
+	align-items: stretch;
+
+	> div {          /* the .wow card wrapper — stretch to full row height */
+	  display: flex;
+	  height: 100%;
+	}
+
+	@media (max-width: 991px) {
+	  grid-template-columns: 1fr;
+	}
   }
   .card.border {
 	.card-footer {
@@ -1348,7 +1449,9 @@ a:hover .resume-page-heading {
 	width: 100%;
 	padding: 40px 0 10px;
 }
-.research-lede {
+/* Single source of truth for the intro line under every landing section
+   heading (RESEARCH, PROJECTS, …). Keep both markup sites on this class. */
+.section-lede {
 	max-width: 60ch;
 	margin: 0 auto 40px;
 	padding: 0 20px;
