@@ -108,7 +108,8 @@
 
     {% include landing/research.html %}
 
-    <br><h1 class="project-page-heading" style="text-align: center; color: #fff !important;">PROJECTS</h1><br>
+    <br><h1 class="project-page-heading" style="text-align: center; color: #fff !important;">PROJECTS</h1>
+    <p class="project-subhead" style="text-align: center; max-width: 46ch; margin: 0 auto 1.5rem; opacity: 0.72;">Physical AI, not slideware &mdash; getting intelligence out of the notebook and onto real hardware that has to survive the real world.</p>
     {% include landing/project.html %} <br>
 
   <section class="landing-footer">
@@ -236,6 +237,13 @@
             observer.observe(el);
           });
         });
+
+        // Safety net: if the observer never fires for some element (browser
+        // quirk, stalled main thread, an element that never crosses the
+        // threshold), reveal everything after a grace period so content can
+        // never be left permanently invisible. Idempotent — already-revealed
+        // elements are unaffected.
+        setTimeout(revealAll, 3000);
       } catch (e) {
         // Never let a reveal failure leave content stuck invisible.
         revealAll();

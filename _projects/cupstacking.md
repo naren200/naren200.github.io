@@ -1,6 +1,6 @@
 ---
 title: Cup Stacking Robot
-tools: [NVIDIA GR00T, ACT, Imitation Learning, ROS2, Jetson Thor]
+tools: [Imitation Learning, ACT, NVIDIA GR00T, Jetson Thor]
 image: ../imgs/projects/cupstacking.jpg
 description: Fine-tuned foundation models NVIDIA GR00T 1.5 and ACT for autonomous cup stacking on an SO-101 robotic arm at the Embodied AI Hackathon (Seeed Studio & NVIDIA).
 number: one
@@ -29,13 +29,12 @@ Concretely: we fine-tuned NVIDIA's GR00T 1.5 foundation model and an Action Chun
 
 ### Data Collection & Training
 - **Teleoperation Demonstrations**: Collected 80+ high-quality demonstrations of cup stacking sequences
-- **Imitation Learning**: Trained policy to replicate human demonstrations with robust generalization
+- **Imitation Learning**: Trained a policy to reproduce the grasp-transfer-stack sequence from human teleoperation
 - **Sequence Learning**: Mastered multi-step manipulation: detect → grasp → transfer → stack
 
 ### Edge AI Deployment
-- **Platform**: NVIDIA Jetson Thor for on-device inference
-- **Performance**: Achieved robust real-time control with minimal latency
-- **Integration**: Seamless deployment from training to production on edge hardware
+- **Platform**: NVIDIA Jetson Thor — the trained policy ran on the robot's own compute, not a tethered workstation
+- **Pipeline**: Orbbec camera → policy → Feetech servos, closed on the SO-101 arm over ROS2 / micro-ROS
 
 ## Technical Implementation
 
@@ -43,21 +42,15 @@ The system architecture combines:
 - **Robot Platform**: SO-101 robotic arm with 6-DOF manipulation
 - **Vision System**: Orbbec camera for object detection and pose estimation
 - **Control Framework**: ROS2-based control with micro-ROS integration
-- **Motor Control**: Feetech servos with precise position control
+- **Motor Control**: Feetech servos with position control
 
-## Results
+## What Actually Happened
 
-Successfully demonstrated autonomous cup stacking with:
-- Consistent grasp detection and execution
-- Smooth transfer motions minimizing cup disturbance
-- Reliable stacking with proper alignment
-- Real-time performance on edge hardware
+It stacked. Sometimes it threw.
 
-## Challenges & Learnings
+The wall wasn't the model architecture — it was the physical world. **The policy degraded the moment the lighting changed:** train under one set of conditions, move to another, and the vision-grounded policy loses the cup. That fragility — a model that's confident in a notebook and confused by a shifted shadow — is the real gap between a demo and a robot you can trust. Closing that gap is the part of physical AI I care about.
 
-- **Data Quality**: Importance of diverse demonstrations for robust policy learning
-- **Edge Optimization**: Balancing model complexity with inference speed on Jetson Thor
-- **Hardware Integration**: Coordinating vision, control, and manipulation in real-time
+Built over a weekend from 80+ teleoperation demonstrations. No fine-tuned number survives contact with new lighting yet — and that honesty is the point.
 
 ## Team & Acknowledgments
 
@@ -76,6 +69,3 @@ Successfully demonstrated autonomous cup stacking with:
 <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7388394434641571841?collapsed=1" height="542" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
 </div>
 
----
-
-*This project demonstrates the power of combining foundational models with imitation learning for robotic manipulation tasks, deployed on edge AI hardware for real-world applications.*

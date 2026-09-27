@@ -1,6 +1,6 @@
 ---
 title: Speech-LLM-Speech
-tools: [LLM, Docker, ROS2, Whisper.cpp, C++, TTS, GPU, Ollama]
+tools: [Whisper.cpp, C++, ROS2, Multi-LLM]
 image: ../imgs/projects/speech-llm-speech.png
 order: 2
 is_project_page: true
@@ -9,7 +9,7 @@ description: "Modularly containerized ROS2 system that converts speech to text, 
 
 # 🗣️ Speech-LLM-Speech: Containerized Conversational AI Pipeline
 
-Developed an end-to-end conversational AI pipeline that processes speech input through three modular components: Automatic Speech Recognition (ASR) using Whisper.cpp, an LLM decision maker integrating OpenAI/Gemini/Ollama APIs, and text-to-speech synthesis via Google Cloud. The system leverages ROS2 for inter-node communication and Docker for seamless deployment.
+Developed an end-to-end conversational AI pipeline that processes speech input through three modular components: Automatic Speech Recognition (ASR) using Whisper.cpp, an LLM decision maker integrating OpenAI/Gemini/Ollama APIs, and text-to-speech synthesis via Google Cloud. The system uses ROS2 for inter-node communication and Docker for reproducible multi-container deployment.
 *Github repo [https://github.com/naren200/speech-llm-speech](https://github.com/naren200/speech-llm-speech)*  
 
 [![ROS2 Iron](https://img.shields.io/badge/ROS2-Iron-%230A2FF1)](https://docs.ros.org/en/iron/)
@@ -65,7 +65,7 @@ graph LR
 
 - **Containerized ROS2 Nodes**: Independently deployable Docker containers for ASR (C++), LLM decision maker (C++), and TTS (C++)
 - **Multi-LLM Integration**: Dynamic API selection between OpenAI, HuggingFace, and local Ollama models
-- **Real-Time Audio Processing**: Whisper.cpp optimization for WAV/MP3 parsing with 2.5s latency
+- **Audio Processing**: Whisper.cpp with custom WAV/MP3 handling; ~2.5s end-to-end latency
 
 <br>
 
