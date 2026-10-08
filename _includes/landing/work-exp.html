@@ -1,14 +1,38 @@
 <div class="lw-timeline">
+{% comment %} ---- YEAR RULER: compute the full span (earliest start → latest end / now) once ---- {% endcomment %}
+{% assign _minyr = 9999 %}
+{% assign _maxyr = 0 %}
 {% for item in site.data.worklanding %}
-<div class="lw-item lw-{{ item.tier | default: 'base' }}{% if item.present %} lw-present{% endif %}">
-  <span class="lw-node"></span>
+  {% assign _p = item.date | split: '-' %}
+  {% assign _sy = _p[0] | strip | split: "'" | last | strip | prepend: '20' | plus: 0 %}
+  {% assign _er = _p[1] | strip %}
+  {% if _er == '' or _er == 'Present' %}
+    {% assign _ey = site.time | date: '%Y' | plus: 0 %}
+  {% else %}
+    {% assign _ey = _er | split: "'" | last | strip | prepend: '20' | plus: 0 %}
+  {% endif %}
+  {% if _sy < _minyr %}{% assign _minyr = _sy %}{% endif %}
+  {% if _ey > _maxyr %}{% assign _maxyr = _ey %}{% endif %}
+{% endfor %}
+<!-- shared time axis: evenly-spaced year ticks on the spine; newest at top → oldest at bottom -->
+<div class="lw-ruler" aria-hidden="true">
+{% assign _years = (_minyr.._maxyr) | reverse %}
+{% for y in _years %}
+  <span class="lw-year"><span class="lw-year-num">{{ y }}</span></span>
+{% endfor %}
+</div>
+{% for item in site.data.worklanding %}
+<div class="lw-item lw-{{ item.tier | default: 'base' }}{% if item.present %} lw-present{% endif %}" data-date="{{ item.date }}">
+  <!-- duration bar: overlaps the spine, centered on the card, length ∝ months held (shared scale, set by JS) -->
+  <div class="lw-axis">
+    <span class="lw-mass"><span class="lw-bar"></span></span>
+  </div>
   <div class="lw-card landing-uia-card__container">
     <div class="lw-top">
       <span class="lw-logo">
         <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" />
       </span>
       <div class="lw-head">
-        {% if item.date %}<div class="lw-date">{{ item.date }}</div>{% endif %}
         <div class="lw-title"><strong>{{ item.title }}</strong>{% if item.present %}<span class="lw-now">Now</span>{% endif %}</div>
         <div class="lw-company">{{ item.company }}</div>
       </div>
@@ -23,3 +47,103 @@
 </div>
 {% endfor %}
 </div>
+
+<script>
+(function () {
+  var MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  var now = new Date();
+
+  // Bar sizing is fully derived from measured card heights — no hardcoded px.
+  // Only the FILL fraction lives in CSS (--lw-bar-fill); margin + min are plain fractions.
+  var BAR_MARGIN = 0.12;   // fraction of a card's own height kept clear of the bar
+  var BAR_MIN    = 0.08;   // fraction of a card's own height — floor so a short role stays visible
+  var LABELS_PER_SIDE = 2; // year-dots labeled above / below each card anchor
+
+  // "May '26" -> Date ; "Present"/"Now"/"" -> now
+  function parsePart(s) {
+    s = (s || '').trim();
+    if (!s || /present|now|current/i.test(s)) return now;
+    var m = s.match(/([A-Za-z]{3})[a-z]*\s*'?(\d{2,4})/);
+    if (!m) return null;
+    var mo = MONTHS[m[1].toLowerCase()];
+    if (mo == null) return null;
+    var yr = parseInt(m[2], 10);
+    if (yr < 100) yr += 2000;
+    return new Date(yr, mo, 1);
+  }
+
+  function monthsBetween(range) {
+    var parts = (range || '').split(/[-–—]/);
+    var a = parsePart(parts[0]);
+    var b = parsePart(parts[1] != null ? parts[1] : 'Present');
+    if (!a || !b) return null;
+    return Math.max(1, Math.round((b - a) / (1000 * 60 * 60 * 24 * 30.44)));
+  }
+
+  var timeline = document.querySelector('.lw-timeline');
+  var items = [].slice.call(document.querySelectorAll('.lw-item'));
+  var years = [].slice.call(document.querySelectorAll('.lw-year'));
+  var data  = items.map(function (el) { return monthsBetween(el.getAttribute('data-date')); });
+
+  function barFill() {
+    if (!timeline) return 0.85;
+    var v = parseFloat(getComputedStyle(timeline).getPropertyValue('--lw-bar-fill'));
+    return isNaN(v) ? 0.85 : v;
+  }
+
+  // ---- thick duration bars: one shared scale, measured from the tallest card, bounded per card ----
+  function layoutBars() {
+    var fill = barFill();
+    var maxMonths = 0, tallest = 0;
+    items.forEach(function (el, i) {
+      var card = el.querySelector('.lw-card');
+      if (data[i] != null && data[i] > maxMonths) maxMonths = data[i];
+      if (card && card.offsetHeight > tallest) tallest = card.offsetHeight;
+    });
+    // shared px-per-month so the longest role fills `fill` of the tallest card
+    var scale = (maxMonths > 0 && tallest > 0) ? (fill * tallest / maxMonths) : 0;
+    items.forEach(function (el, i) {
+      var months = data[i];
+      var bar = el.querySelector('.lw-bar');
+      var axis = el.querySelector('.lw-axis');
+      var card = el.querySelector('.lw-card');
+      if (months == null || !bar || !card) { if (axis) axis.style.display = 'none'; return; }
+      var cardH = card.offsetHeight;
+      var h = months * scale;
+      h = Math.min(h, cardH * (1 - BAR_MARGIN));  // never exceed this card's height (keep a margin)
+      h = Math.max(h, cardH * BAR_MIN);           // floor so a short role stays visible
+      el.style.setProperty('--mass-h', Math.round(h) + 'px');
+    });
+  }
+
+  // ---- year numbers: label only the dots nearest each card (<=2 above, <=2 below) ----
+  function layoutLabels() {
+    if (!years.length) return;
+    years.forEach(function (y) { y.classList.remove('is-labeled'); });  // clear before re-selecting
+    var yPos = years.map(function (y) {
+      var r = y.getBoundingClientRect();
+      return r.top + r.height / 2;
+    });
+    items.forEach(function (el) {
+      var card = el.querySelector('.lw-card');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var anchor = r.top + r.height / 2;
+      var above = [], below = [];
+      years.forEach(function (y, j) {
+        (yPos[j] <= anchor ? above : below).push({ i: j, d: Math.abs(yPos[j] - anchor) });
+      });
+      above.sort(function (a, b) { return a.d - b.d; });
+      below.sort(function (a, b) { return a.d - b.d; });
+      above.slice(0, LABELS_PER_SIDE).forEach(function (o) { years[o.i].classList.add('is-labeled'); });
+      below.slice(0, LABELS_PER_SIDE).forEach(function (o) { years[o.i].classList.add('is-labeled'); });
+    });
+  }
+
+  function layout() { layoutBars(); layoutLabels(); }
+
+  layout();
+  window.addEventListener('load', layout);
+  window.addEventListener('resize', layout);
+})();
+</script>

@@ -43,6 +43,19 @@
 	70%  { box-shadow: 0 0 0 9px rgba(78,161,255,0); }
 	100% { box-shadow: 0 0 0 0 rgba(78,161,255,0); }
 }
+/* timeline node dot: breathe from the static hollow look into a glow and back */
+@keyframes node-glow {
+	0%, 100% {
+		background: #0b1018;
+		border-color: rgba(78,161,255,.5);
+		box-shadow: 0 0 0 0 rgba(78,161,255,0);
+	}
+	50% {
+		background: var(--accent);
+		border-color: var(--accent);
+		box-shadow: 0 0 0 4px rgba(78,161,255,.14), 0 0 14px rgba(78,161,255,.5);
+	}
+}
 @keyframes underline-breathe {
 	0%, 100% { opacity: .55; transform: translateX(-50%) scaleX(1); }
 	50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.4); }
@@ -80,7 +93,7 @@ html.js .connect-chamada {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.live-dot, .lw-now::before { animation: none; }
+	.live-dot, .lw-now::before, .lw-present::before { animation: none; }
 	.about-me-page-heading::after,
 	.experience-page-heading::after,
 	.project-page-heading::after,
@@ -412,12 +425,16 @@ body.landing::after  { display: none !important; }
 		height: auto;
 		min-height: 0;
 		overflow: visible;
+		padding: 72px 0 40px;  /* trim the desktop 96px top clearance on mobile */
 	}
 	.image-column {
+		flex: none;           /* MUST reset the base `flex:1` — flex-basis:0 in this
+		                         auto-height column otherwise lets the image size to its
+		                         intrinsic 1536px, overflowing and ignoring the height below */
 		position: relative;
 		right: auto;
 		bottom: auto;
-		height: 56vh;
+		height: 52vh;
 		width: 100%;
 		display: flex;
 		justify-content: center;
@@ -629,8 +646,9 @@ footer i:hover {
 	/* left gutter now holds the duration-mass axis + the spine */
 	padding: 4px 24px 4px 132px;
 	font-family: "San Francisco", sans-serif;
+	--lw-bar-fill: .85;   /* longest-tenure bar fills this fraction of the tallest card (read by JS) */
 }
-/* the spine — brighter near "now", fading into the past */
+/* the spine — flat, uniform tone (no gradient) so it reads as one consistent background line */
 .lw-timeline::before {
 	content: "";
 	position: absolute;
@@ -638,19 +656,19 @@ footer i:hover {
 	top: 30px;
 	bottom: 30px;
 	width: 2px;
-	background: linear-gradient(180deg, var(--accent) 0%, rgba(78,161,255,.55) 30%, rgba(78,161,255,.18) 70%, transparent 100%);
+	background: rgba(78,161,255,.28);
 }
 
 .lw-item {
 	position: relative;
 	margin-bottom: 22px;
 }
-/* node dot sits ON the spine, centered on the logo row */
+/* node dot sits ON the spine, centered on the card; z-index keeps it visible over the duration bar */
 /* timeline padding-left 132px, spine center at 101px → dot/tick offsets below place them ON the spine */
 .lw-item::before {
 	content: "";
 	position: absolute;
-	left: -38px;
+	left: -38px;           /* spine center is at -31px rel to item; 13px dot → left -37.5 ≈ -38 */
 	top: 50%;
 	transform: translateY(-50%);
 	width: 13px;
@@ -658,9 +676,9 @@ footer i:hover {
 	border-radius: 50%;
 	background: #0b1018;
 	border: 2px solid rgba(78,161,255,.5);
-	z-index: 3;
+	z-index: 4;
 }
-/* short connector tick from spine to card — centered on the card, in line with the axis bar */
+/* short connector tick from spine to card — centered on the card */
 .lw-item::after {
 	content: "";
 	position: absolute;
@@ -673,69 +691,110 @@ footer i:hover {
 	z-index: 1;
 }
 
-/* ---- left time-axis: the bar IS the period. start (top) → end (bottom), length ∝ months ---- */
-.lw-axis {
+/* ---- YEAR RULER: evenly-spaced absolute year ticks on the spine (shared time axis) ---- */
+/* aligned to the spine: same left (100px) + top/bottom (30px) as .lw-timeline::before */
+.lw-ruler {
 	position: absolute;
-	left: -132px;
-	top: 0;
-	bottom: 0;
-	width: 88px;
+	left: 101px;   /* spine center (left 100px + half of 2px width) so dots sit ON the line */
+	top: 30px;
+	bottom: 30px;
+	width: 0;
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;  /* newest tick flush top, oldest flush bottom, rest even */
 	align-items: center;
-	justify-content: center;   /* rail sits at the card's vertical middle, never floating at the top */
-	gap: 5px;
 	z-index: 2;
-	text-align: center;
+	pointer-events: none;
 }
-.lw-period {
+.lw-year {
+	position: relative;
+	width: 0;
+	height: 0;
+	display: flex;
+	align-items: center;
+}
+/* every year is one consistent dot ON the spine — same blue/dark language as the node dots,
+   a touch smaller so the node (card) dots still read as the primary marks */
+.lw-year::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	/* small SOLID dim dot flush on the spine — reads as a clean ruler tick, not a hollow bead */
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: rgba(78,161,255,.4);
+	z-index: 3;
+}
+/* the year number sits in the gutter, left of the spine (no notch on the line).
+   bare by default — only the dots nearest a card get .is-labeled (set by JS) */
+.lw-year-num {
+	display: none;
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%);
 	font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
 	font-size: 11px;
 	font-weight: 700;
-	letter-spacing: .06em;
-	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: rgba(133,146,166,.75);
 	white-space: nowrap;
-	line-height: 1.2;
 }
-/* newer (top) reads strong; older (bottom) fades into the past */
-.lw-period--end   { color: #dbe6f5; }                 /* top = latest → brightest */
-.lw-period--start { color: rgba(133,146,166,.6); }    /* bottom = oldest → faded */
-.lw-present .lw-period--end { color: var(--accent); }
-/* the mass bar spans start→end; its length carries the duration */
+.lw-year.is-labeled .lw-year-num { display: block; }
+/* newest year (top) reads strongest */
+.lw-year:first-child.is-labeled .lw-year-num { color: var(--accent); }
+
+/* ---- duration bar: overlaps the spine (same x), centered on the card, length ∝ months ---- */
+/* spine center is at x = -31px rel to .lw-item (padding-left 132px, spine center 101px → 101-132);
+   width 62px + left -62px centers this column (and the bar inside it) on the spine */
+.lw-axis {
+	position: absolute;
+	left: -62px;
+	top: 0;
+	bottom: 0;
+	width: 62px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;   /* bar sits at the card's vertical middle, never floating at the top */
+	z-index: 2;
+	text-align: center;
+}
+/* the mass bar carries the duration; its length is the months held (normalized, set by JS) */
 .lw-mass {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
 	justify-content: center;
-	height: var(--mass-h, 10px);   /* box hugs the bar so start/end labels bracket it snugly */
+	height: var(--mass-h, 10px);
 	min-height: 10px;
 	width: 100%;
 	transition: height .2s ease;
 }
+/* thick bright accent segment sitting ON the thin spine; length ∝ real months (true ruler scale).
+   flat/solid fill (no internal fade) — a per-bar gradient fought the spine's own fade story */
 .lw-bar {
-	width: 7px;
+	width: 7px;                /* clearly thicker than the 2px spine so the overlap reads */
 	height: 100%;
 	border-radius: 7px;
-	background: linear-gradient(180deg, rgba(78,161,255,.75), rgba(78,161,255,.14));
-	box-shadow: inset 0 0 0 1px rgba(78,161,255,.18);
+	/* solid dim-blue (≈ the .32 translucent look over black) — opaque so the spine
+	   behind it doesn't bleed through the bar */
+	background: #193452;
+	box-shadow: inset 0 0 0 1px rgba(78,161,255,.3);
 }
 .lw-present .lw-bar {
-	background: linear-gradient(180deg, var(--accent), rgba(78,161,255,.28));
-	box-shadow: 0 0 14px rgba(78,161,255,.45), inset 0 0 0 1px rgba(78,161,255,.4);
+	/* same solid dim fill as the other bars; keep a soft glow so "current" still reads */
+	background: #193452;
+	box-shadow: 0 0 14px rgba(78,161,255,.3), inset 0 0 0 1px rgba(78,161,255,.4);
 }
-.lw-months {
-	margin-top: 2px;
-	font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
-	font-size: 11.5px;
-	font-weight: 700;
-	letter-spacing: .02em;
-	color: var(--muted, #8592a6);
-	white-space: nowrap;
-}
-.lw-present .lw-months { color: var(--accent); }
+/* only the most recent (present) role breathes from static into a glow; the rest stay static */
 .lw-present::before {
 	border-color: var(--accent);
 	background: var(--accent);
 	box-shadow: 0 0 0 5px rgba(78,161,255,.16), 0 0 16px rgba(78,161,255,.55);
+	animation: node-glow 3.4s ease-in-out infinite;
 }
 .lw-present::after { background: var(--accent); }
 
@@ -743,8 +802,18 @@ footer i:hover {
 .lw-card {
 	position: relative;
 	text-align: left;
-	border-inline-start: 1px solid var(--hairline);
 	padding: 1.4rem 1.6rem;
+}
+/* base tier inherits .landing-uia-card__container, whose 2px accent left-edge
+   makes the lone non-hero card (Padma) read heavier than the hero cards —
+   normalize it to the same hairline all four sides use */
+.lw-item .lw-card {
+	border-inline-start: 1px solid var(--hairline);
+}
+/* keep the left edge a hairline on hover too — the container hover would
+   otherwise repaint it blue, singling Padma out again */
+.lw-item .lw-card:hover {
+	border-inline-start-color: var(--hairline-hover);
 }
 
 .lw-top {
@@ -837,6 +906,20 @@ footer i:hover {
 	opacity: .85;
 }
 
+/* KEYWORD ACCENT — proof-tokens only (hard number / named artifact / domain noun).
+   Persistent signal-blue so the timeline is scannable at rest; a slight brighten
+   on card hover is the tactile "signal responds to cursor" craft, kept within the
+   single-accent theme (no second color). See brand.md → KEYWORD-ACCENT RULE. */
+.lw-key {
+	color: var(--accent);
+	font-weight: 600;
+	transition: filter .25s ease, text-shadow .25s ease;
+}
+.lw-card:hover .lw-key {
+	filter: brightness(1.18);
+	text-shadow: 0 0 12px var(--accent-soft);
+}
+
 /* ---- HERO tier: bigger, brighter, clearly the headline roles ---- */
 .lw-hero .lw-card {
 	border: 1px solid rgba(78,161,255,.32);
@@ -877,36 +960,45 @@ footer i:hover {
 .lw-small::before { width: 11px; height: 11px; border-color: rgba(133,146,166,.5); }
 .lw-small::after { background: var(--hairline); }
 
+/* ---- "Full Experience" CTA: routes to the dedicated /experience/ page ---- */
+.lw-more {
+	text-align: center;
+	margin-top: 26px;
+}
+.lw-more-btn {
+	display: inline-block;
+	padding: 10px 26px;
+	border: 1px solid var(--hairline);
+	border-radius: 10px;
+	color: #cfd7e3;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	background: transparent;
+	transition: color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.lw-more-btn:hover,
+.lw-more-btn:focus-visible {
+	color: #fff;
+	border-color: rgba(78, 161, 255, .6);
+	box-shadow: 0 0 14px rgba(78, 161, 255, .28);
+	transform: translateY(-1px);
+}
+
 @media (max-width: 640px) {
-	/* padding-left 34px, spine center at 15px */
-	.lw-timeline { padding-left: 34px; }
-	.lw-timeline::before { left: 14px; }
-	/* on mobile the axis docks inline at the card top, so pin the node/tick back to that row (not the card's vertical middle) */
-	.lw-item::before { left: -25px; top: 22px; transform: none; }
-	.lw-item::after { left: -19px; width: 19px; top: 27px; transform: none; }
+	/* mirror desktop (spine + year ruler + vertical duration bars), just a wider gutter so the
+	   year numbers fit left of the spine. padding-left 64px, spine at 44px → spine is at -20px rel item */
+	.lw-timeline { padding-left: 64px; }
+	.lw-timeline::before { left: 44px; }
+	.lw-ruler { left: 45px; }   /* spine center (44px + half of 2px) */
+	.lw-year-num { right: 13px; font-size: 10px; }
+	/* dot / tick / bar all stay ON the spine, centered on the card (same as desktop) */
+	.lw-item::before { left: -27px; }            /* 13px dot centered on spine (-20) */
+	.lw-item::after  { left: -20px; width: 20px; }
+	.lw-axis         { left: -51px; width: 62px; } /* 62px column centered on spine (-20) */
 	.lw-hero .lw-title { font-size: 19px; }
-	/* mass axis can't live in the (now tiny) gutter — dock it inline above the card as a horizontal bar */
-	.lw-axis {
-		position: static;
-		width: auto;
-		flex-direction: row;
-		align-items: center;
-		gap: 10px;
-		margin-bottom: 10px;
-	}
-	.lw-mass {
-		height: auto;
-		width: 92px;                /* MAX_BAR becomes horizontal length on mobile */
-		justify-content: flex-start;
-	}
-	.lw-bar {
-		width: var(--mass-h, 10px); /* same var, now mapped to horizontal length */
-		height: 7px;
-		background: linear-gradient(90deg, rgba(78,161,255,.75), rgba(78,161,255,.14));
-	}
-	.lw-present .lw-bar {
-		background: linear-gradient(90deg, var(--accent), rgba(78,161,255,.28));
-	}
 }
 
   // Default heading size for smaller screens
