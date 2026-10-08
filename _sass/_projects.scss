@@ -6,28 +6,56 @@
   margin-top: 10px;
   margin-bottom: 10px !important;/* Adjust the margin-bottom value for more spacing */
 
+  /* fill the grid cell so all cards in a row share one height */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
   .card-img-top {
     border-radius: $rounded-borders $rounded-borders 0 0;
     width: 100%;
-    height: 30vw;
+    /* scale by aspect ratio, not viewport width — consistent thumbnail at
+       every breakpoint (single- and multi-column) */
+    aspect-ratio: 3 / 2;
+    height: auto;
     object-fit: cover;
   }
 
-  /* divider glows brighter as the card lights up (project-specific extra) */
+  /* divider grows + glows brighter as the card lights up — a tactile,
+     responsive "signal" accent (fits the interaction-craft brand axis) */
   &:hover hr {
-    box-shadow: 0 0 10px 0 rgba(78, 161, 255, 0.7);
+    width: 4rem;
+    box-shadow: 0 0 12px 0 rgba(78, 161, 255, 0.75);
   }
 
-  /* title / description divider — a crisp, even signal-blue accent line */
+  /* left-align the card body content and let it own the card's remaining
+     height, so the tag row can pin to the bottom on every card */
+  .card-body {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  /* pin the tag pills (last <p> in the body) to the card bottom — equalizes
+     the tag baseline across cards regardless of description length */
+  .card-body > .card-text:last-of-type {
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  /* title / description divider — a left-aligned gradient signal streak:
+     wider, rounded, fading toward the accent's edge */
   hr {
-    height: 1px;
+    height: 3px;
     border: none;
-    width: 50%;
-    margin: 0.6rem auto 0.9rem;
-    background: var(--accent);
+    width: 3rem;
+    margin: 0.7rem 0 1rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), rgba(78, 161, 255, 0.15));
     opacity: 1;
-    box-shadow: 0 0 6px -1px rgba(78, 161, 255, 0.5);
-    transition: box-shadow .25s ease;
+    box-shadow: 0 0 8px -1px rgba(78, 161, 255, 0.6);
+    transition: box-shadow .25s ease, width .25s ease;
   }
 }
 
@@ -121,7 +149,7 @@
 
 
   .project.card .card-img-top {
-    height: 8vw;
+    height: 12vw;
   }
 
 }
@@ -148,10 +176,6 @@ iframe {
 
 /* Media query for screens with a maximum width of 600px */
 @media (max-width: 600px) {
-  .project.card .card-img-top {
-    height: 35vw;
-  }
-
   iframe{
     width: 100%; /* Set a different width for screens <= 600px */
     height: 200px; /* Set a different height for screens <= 600px */
@@ -160,10 +184,6 @@ iframe {
 
 /* Media query for screens with a minimum width of 601px and a maximum width of 1200px */
 @media (min-width: 601px) and (max-width: 1200px) {
-  .project.card .card-img-top {
-    height: 15vw;
-  }
-
   iframe {
     width: 100%; /* Set a different width for screens between 601px and 1200px */
     height: 400px; /* Set a different height for screens between 601px and 1200px */
@@ -174,9 +194,6 @@ iframe {
 
 /* Media query for screens with a minimum width of 1201px */
 @media (min-width: 1201px) {
-  .project.card .card-img-top {
-    height: 10vw;
-  }
 
   iframe {
     width: 70%; /* Set a different width for screens >= 1201px */

@@ -4,7 +4,7 @@ tools: [Whisper.cpp, C++, ROS2, Multi-LLM]
 image: ../imgs/projects/speech-llm-speech.png
 order: 2
 is_project_page: true
-description: "Modularly containerized ROS2 system that converts speech to text, processes it through multiple LLMs, and responds with synthesized speech."
+description: "A voice agent you talk to and it talks back in ~1.1s — swap the brain between GPT-4, Llama 2, or a local Ollama model without touching the pipeline. Built as containerized ROS2 nodes: Whisper.cpp ASR → LLM → TTS."
 ---
 
 # 🗣️ Speech-LLM-Speech: Containerized Conversational AI Pipeline
@@ -65,7 +65,7 @@ graph LR
 
 - **Containerized ROS2 Nodes**: Independently deployable Docker containers for ASR (C++), LLM decision maker (C++), and TTS (C++)
 - **Multi-LLM Integration**: Dynamic API selection between OpenAI, HuggingFace, and local Ollama models
-- **Audio Processing**: Whisper.cpp with custom WAV/MP3 handling; ~2.5s end-to-end latency
+- **Audio Processing**: Whisper.cpp with custom WAV/MP3 handling; ~1.1s end-to-end latency
 
 <br>
 

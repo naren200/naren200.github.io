@@ -4,7 +4,7 @@
     src: /imgs/work/sensetics.png
     alt: Sensetics — UC Berkeley spin-out
   date: May '26 - Present
-  description: Building tactile sensing systems for humanoid robots—developing touch sensors, signal processing, and sensor fusion pipelines that let robots perceive force and contact in real time.
+  description: First engineer at a UC Berkeley spin-out giving humanoid robots a sense of touch—owning the sensing stack end to end, from signal processing and ML to embedded and hardware integration. Turn frontier research into systems that run on real robots—the physical layer where perception meets contact.
 
 - title: Robotics Software Engineer
   company: DreamFace Technologies, Denver, USA
@@ -12,7 +12,7 @@
     src: /imgs/work/dreamface.jpg
     alt: DreamFace Technologies
   date: Mar '25 - Apr '26
-  description: Orchestrated behavior engine managing LLM-driven decisions via lifecycle nodes, modular cum scalable actions. Designed micro-ROS framework on Teensy 4.0 microcontroller, established ZLAC motor control via RS485 protocol. Engineered automated health monitoring systems with per-node diagnostics, elevated system reliability by 10x. Configured Dynamixel & Feetech motors in daisy-chain topology for humanoid, integrated ros2_control framework.
+  description: Led the ROS 1 → ROS 2 migration of the robot's software stack and built an LLM-driven behavior engine on ROS 2 lifecycle nodes with per-node health diagnostics. Built the embedded layer—a micro-ROS framework on Teensy 4.0 driving ZLAC motor control over RS485, with Dynamixel & Feetech motors daisy-chained under ros2_control. Established CI/CD on Bitbucket Pipelines + Docker and helped design AWS IoT Greengrass infrastructure for fleet-level deployment, remote updates, and system management.
 
 - title: Robotics Software Engineer
   company: Padma Agrobotics, Mesa, AZ
@@ -20,7 +20,7 @@
     src: /imgs/work/agrobotics.jpeg
     alt: Agrobotics
   date: May '24 - Oct '24
-  description: Developed and optimized ROS2-based robotic systems, integrating GPS, sensors, cameras, and pneumatics, while automating data pipelines, configuring motor control systems, and fine-tuning AI models for advanced feature detection.
+  description: Sole software, ML, and robotics engineer on a 2-month on-site build under a semiconductor-veteran CEO. Hit ≤ 0.3 cm localization accuracy on a working farm tractor—despite heavy wheel slip and uneven acceleration—by fusing GPS and wheel encoders through a fine-tuned Kalman filter, validated against manually measured ground truth. Fixed unreliable detection under changing field light by collecting a new on-field dataset and fine-tuning a YOLO detector. Designed the robot's control architecture in Embedded C++ on PLC—motor control, encoders, solenoids, and pumps, joystick-driven—with an IO-Link master integrated over Ethernet/IP and EtherCAT across 3+ sensor modules.
 
 - title: Graduate Research Volunteer (Zhe Xu Lab)
   company: Arizona State University, Tempe, AZ
@@ -52,7 +52,7 @@
     src: /imgs/work/eyantra-logo.png
     alt: e-Yantra
   date: Oct '19 - Aug '20
-  description: Represented IIT Patna on National Stage & Awarded National Finalists (99.7 Percentile) at e-Yantra  funded by Ministry of Education, India. Recognized for technical excellence, offered Summer Internship at prestigious IIT Bombay.
+  description: Represented IIT Patna on National Stage & Awarded National Finalists (99.7 Percentile) at e-Yantra  funded by Ministry of Education, India. Recognized for technical excellence, offered Summer Internship at IIT Bombay.
 
 - title: Mechanical Engineer Intern
   company: Neyveli Lignite Corporation, Neyveli, TamilNadu

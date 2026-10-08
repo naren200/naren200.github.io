@@ -2,7 +2,7 @@
 title: Cup Stacking Robot
 tools: [Imitation Learning, ACT, NVIDIA GR00T, Jetson Thor]
 image: ../imgs/projects/cupstacking.jpg
-description: Fine-tuned foundation models NVIDIA GR00T 1.5 and ACT for autonomous cup stacking on an SO-101 robotic arm at the Embodied AI Hackathon (Seeed Studio & NVIDIA).
+description: "Autonomous cup-stacking on a real SO-101 arm — a fine-tuned NVIDIA GR00T 1.5 + ACT policy running on a Jetson Thor at the edge. Built in a weekend at the NVIDIA × Seeed Embodied AI Hackathon."
 number: one
 order: 1
 is_project_page: true

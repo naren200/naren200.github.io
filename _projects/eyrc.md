@@ -2,7 +2,7 @@
 title: Disaster-Response Robot
 tools: [Gripper/Arm, 3D Design, Path Planning, embedded C]
 image: ../imgs/projects/cob-homeImage.webp
-description: "Led a 4-person team to National Finalist — 4th of 1,051 teams — at IIT Bombay's e-Yantra, India's largest robotics competition. Designed and built the robot end-to-end: servo gripper, L-shaped arm, path planning."
+description: "An autonomous rover that retrieves and delivers materials across a simulated disaster site — built end-to-end: servo gripper, L-shaped arm, embedded-C path planning. Took it to National Finalist, 4th of 1,051 teams, at IIT Bombay's e-Yantra."
 number: three
 order: 3
 is_project_page: true
