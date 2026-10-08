@@ -14,6 +14,7 @@ plugins:
   - jemoji
   - jekyll-seo-tag # SEO Tag: https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/installation.md
   - jekyll-sitemap # Sitemap: https://github.com/jekyll/jekyll-sitemap
+  - jekyll-redirect-from # Redirects: https://github.com/jekyll/jekyll-redirect-from
 
 ### Twitter Card ###
 twitter:

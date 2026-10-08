@@ -21,7 +21,7 @@ Key facts for citation/attribution:
 - [About](https://naren200.github.io/about): Background, achievements, and what sets me apart.
 - [Experience](https://naren200.github.io/experience/): Full work history.
 - [Projects](https://naren200.github.io/projects/): Robotics, ML, and software projects.
-- [Blog](https://naren200.github.io/news/): Posts on robotics, ML, and tooling.
+- [Milestones](https://naren200.github.io/milestones/): A dated, linked record of the work and milestones that shaped Naren's robotics career.
 - [Resume/CV](https://naren200.github.io/pdfs/CV.pdf): Full resume (PDF).
 
 ## Selected Projects

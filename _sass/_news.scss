@@ -208,7 +208,8 @@ serif heading family (Georgia) from the Research/Projects cards.
 }
 
 /* ---- Page ground: pure black, no woven 04.jpg texture (matches landing/about) ---- */
-body.milestones-page { background-color: #000 !important; background-image: none !important; }
+body.milestones-page,
+body.experience-page { background-color: #000 !important; background-image: none !important; }
 
 /* ---- Neutralize the global `body li::before` bullet + extra margin on our rows ---- */
 .ms-row::before, .ms-strip__item::before { content: none; }

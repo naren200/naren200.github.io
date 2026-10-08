@@ -5,10 +5,9 @@ $dark-900: #000000;
 
 [data-theme="dark"] {
   body {
-    // background: linear-gradient(to right, hwb(215 2% 78%), #004d7a, #008793, #00bf72);//, #a8eb12);	
-    // background-image: url(../../imgs/assets/3.webp);
-    background-image: url(../../imgs/assets/04.jpg);
-    background-position: center;
+    // Pure black ground on every page — dropped the woven 04.jpg texture site-wide.
+    background-color: #000000;
+    background-image: none;
     color: $text-white;
   }
   
