@@ -10,7 +10,7 @@
 
 {% include head.html %}
 
-<body class="h-100 w-100 d-flex flex-column">
+<body class="h-100 w-100 d-flex flex-column {{ page.body_class }}">
   <main class="flex-shrink-0 container mt-5">
     {% if page.is_landing_page != true %}
       {% include navbar.html %}

@@ -20,3 +20,5 @@ _config.local.yml
 .dev-serve.sh
 a.output
 brand/
+.claude/
+scripts/

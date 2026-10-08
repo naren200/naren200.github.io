@@ -53,6 +53,11 @@ author:
 # keybase           : your_username
 
 
+### Milestones ###
+milestones:
+  frontier_window: 3   # years counted as "recent" (full cards); older professional items become compact rows
+
+
 ### Posts ###
 permalink: /blog/:title
 

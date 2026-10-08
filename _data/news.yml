@@ -1,103 +1,92 @@
-- year: 2025
-  details:
-  - period: Feb 12
-    description: Achieved 100+ clones for a self-built personal portfolio - naren200.github.io
-    url: https://github.com/naren200/naren200.github.io
-- year: 2024
-  details:
-  - period: Oct 11
-    heading: Completed 6-month Contract with Padma Agrobotics - Robotic Software Engineer
-    description: Optimized ROS2 robotic systems, integrating sensors and cameras, automating data pipelines, and fine-tuning AI models for feature detection. 
-    url: https://www.padmaagrobotics.com/
-  - period: 6 May
-    heading: Graduated with distinction from a Masters program at Arizona State University
-    description: Secured A's in all 10 courses in the field of robotics, machine learning, reinforcement learning and artificial intelligence. 
-    url: ../pdfs/Transcripts.pdf
-  - period: 26 Apr
-    heading: Presented my capstone research project presentation at the ASU Symposium 2024
-    description: Titled, "Improved Safety Control for Autonomous Driving using GPT (LLMs) - Case Study." 
-    url: https://naren200.github.io/projects/gptcarla
-  - period: 21 Feb
-    heading: Appeared in News Report - Contribution to Prof. Xu's work
-    description: Prof. Xu's awarded 2024 NSF Faculty Early Career Development Program ($550,000) in the "Temporal Causal Reinforcement Learning and Control for Autonomous and Swarm Cyber-Physical Systems" field.
-    url: https://fullcircle.asu.edu/faculty/sparking-an-evolution-in-robotics/
-  - period: 22 Jan
-    heading: Publication Accepted - IEEE Control Systems Society Conference '24
-    description: Contributed my co-authored paper about "Temporal Causal Models for Control Synthesis of Multi-Agent Robot Systems," under Prof. Zhe Xu. Scheduled to be presented at American Control Conference at Toronto, Canada.
-    url: ../imgs/news/publication.png
-- year: 2023
-  details:
-  - period: 22 Dec
-    description: Qualified for Udacity Scholarhip 2023 - Robotics Software Engineer Nanodegree.
-    url: https://naren200.github.io/projects/servicebot#conclusion
-  - period: 5 May
-    heading: Internship Offered - Brainchip
-    description: Secured Internship at Brainchip as a Solutions Architect in RL & Robotics operations and expected to work over proprietary Brainchip Chip API's.
-- year: 2022
-  details:
-  - period: 3 May
-    heading: Cleared Stage 1, Finalists - Best BTP Award, Proficiency Prize 
-    description: Predicted motion of towed objects in ship operations including maneuvering. Established visualizable model for military vessels. 
-    url: https://naren200.github.io/projects/btechproj
-  - period: 20 Apr 
-    # heading: Secured Admit into Arizona State Univesity - M.S. Robotics and Autonomous Systems
-    description: "Secured Admit into Arizona State Univesity - #1 most innovative universities. My dream to pursue Robotics in Top colleges securing a strong fundamentals & everlasting network."
-    url: ../imgs/news/asuAcceptance.png
-  - period: 11 Jan 
-    heading: Industry 4.0 Conference - Indian Institute of Science, Banglore
-    description: Simulated Operations of the robot under medical environments and presented an implemented case study for swift transporation and sanitation management.
-    url: ../pdfs/i4amcertificate.jpg
+# Milestones data. ONE temporal field per item (`date`) — year + pill are derived in the template.
+# Add a new milestone by appending an item; it auto-sorts, auto-tiers, and ages automatically.
+# `era: foundation` pins an item to the Foundations strip permanently (used for pre-career origin only).
+- date: 2026-05-10
+  title: First Robotics &amp; ML Engineer — Sensetics
+  full: First robotics hire at a UC Berkeley spin-out building a working <b class="ms-accent">sense of touch</b> for <b class="ms-accent">humanoid robots</b> — I own the sensing stack end to end, from signal processing and ML to embedded and hardware integration.
+  compact: Sensetics — first robotics &amp; ML engineer (UC Berkeley spin-out)
+  links:
+    - { label: Website, url: "https://senseticscorp.com/" }
 
-- year: 2020
-  details:
-  - period: 10 Jul 
-    heading: National Finalists - eYantra International Robotics Challenge
-    description: Reviewed by Academic panel members of the Indian Institute of Technology Bombay and the industrial specialists. Honored to be mentioned as the "First team to represent all branches of the Indian Institute of Technology" and achieved the "National Finalists" Status of eYRC 2019-20.
-    url: ../pdfs/eyrc_certificate.pdf
-  - period: 7 Jul 
-    description: Demonstrated the Internship outcomes to the public, students, academic experts & industrial experts for suggestions on utility and feedback. 
-    # url: ../imgs/work/eysipinternship.webp
-    url: https://youtu.be/MkAJUwg7B-s?si=2JrPPGU-8O_tOto2
-  - period: 10 Apr 
-    heading: Bagged Internship offer - eYSIP, e-yantra, IIT Bombay
-    description: Interviewed by Academic and Industrial Panel members of the Indian Institute of Technology Bombay. Selected for Internship under Prof. Kavi Arya, Dept. CSE, IIT Bombay.
-    url: ../imgs/news/eysip_internshipoffer.png
-    # url: https://vrep-eysip-reports.readthedocs.io/en/latest/squads.html
-  - period: 9 Mar
-    # heading: Task 5 Triumph in Construct-O-Bot - eYRC Robotics Competition
-    description: "Task 5 Triumph in Construct-O-Bot: Orchestrated 20 uninterrupted pick and place fully autonomous operations under 4 mins. Secured highest score with bonus points. Achieved within 48 hours of the task."
-    url: https://youtu.be/V-e3XbXu6AY
-  - period: 18 Feb 
-    # heading: Accomplished Task 4 Construct-O-Bot - eYRC Robotics Competition
-    description: Accomplished Task 4 Construct-O-Bot -- Performed line and wall following locomotion and Executed 4 pick and place actions. Scored above and beyond, qualified with bonus.
-    url: https://youtu.be/iJuiQmlL3tY
-  - period: 28 Jan
-    # heading:  - eYRC Robotics Competition
-    description: Cleared Task 3 Construct-O-Bot -- 3D designed a Robot & Deployed from scratch. Transformed the 3D twin with Embedded C architecture and performed locomotion.
-    url: https://youtu.be/RYoa6PcAsZs
+- date: 2024-10-11
+  title: Robotics Software Engineer (contract) — Padma Agrobotics
+  full: Sole software / ML / robotics engineer under a semiconductor-veteran CEO. Six-month contract building <b class="ms-accent">ROS 2</b> robotic systems — sensor and camera integration, automated data pipelines, and fine-tuned AI models for feature detection.
+  compact: Padma Agrobotics — sole software/ML/robotics engineer (6-mo contract)
+  links:
+    - { label: Company, url: "https://www.padmaagrobotics.com/" }
 
+- date: 2024-05-06
+  title: MS Robotics &amp; AI, ASU — graduated with distinction
+  full: Graduated with distinction — A's across all <b class="ms-accent">10</b> courses in robotics, machine learning, reinforcement learning, and AI.
+  compact: MS Robotics &amp; AI, ASU — graduated with distinction
+  links:
+    - { label: Transcript, url: "../pdfs/Transcripts.pdf" }
 
-- year: 2019
-  details:
-  - period: 6 Dec
-    heading: Cleared Construct-O-Bot Stage 1 - eYRC Robotics Competition
-    description: Designed embedded C software architecture to perform multi-tasks in V-Rep Robotic Simulator using 
-    url: https://youtu.be/UqZlvbHdpMs?si=BGI-n7xKc0ZYUJqn
-  - period: 6 Jul
-    heading: Mechanical Engineer Intern @ Neyveli Lignite Corporation, India
-    description: Surveyed enhanced efficiency of circulating water pump in 2*210 MW power plant.
-    url: ../imgs/news/nlcinternshipcertificate.png
+- date: 2024-04-26
+  title: Capstone presented at ASU Symposium 2024
+  full: Presented "Improved Safety Control for Autonomous Driving using GPT (<b class="ms-accent">LLMs</b>)" — a case study in the CARLA simulator.
+  compact: ASU Symposium 2024 — LLMs for autonomous-driving safety
+  links:
+    - { label: Project, url: "/projects/gptcarla" }
 
-- year: 2018
-  details:
-  - period: 31 May 
-    heading: Qualified JEE Advanced 2020 - Exam Result Update 
-    description: Successfully mastered the art of exam, and got admit into Indian Institute of Technology Patna. Percentile - 99.49
+- date: 2024-02-21
+  title: Contributed to Prof. Zhe Xu's NSF CAREER-awarded research
+  full: Contributed to work awarded a <b class="ms-accent">$550K</b> NSF CAREER grant — temporal causal reinforcement learning and control for autonomous and swarm cyber-physical systems.
+  compact: Contributed to Prof. Xu's NSF CAREER work ($550K)
+  links:
+    - { label: Read the feature, url: "https://fullcircle.asu.edu/faculty/sparking-an-evolution-in-robotics/" }
 
-- year: 2017
-  details:
-  - period: 31 May
-    heading: Setback JEE Advanced 2019 - Exam Result Update 
-    description: Unsuccessful in mastering the art of exam after 2 years of hardship to expertize in Physics, Chemistry and Mathematics subjects. Percentile - 96.85
+- date: 2024-01-22
+  title: Published at IEEE ACC 2024 — American Control Conference
+  full: Co-authored <b class="ms-accent">IEEE ACC 2024</b> (Toronto) — distributed differentially private control synthesis for multi-agent robotic systems under metric temporal-logic specifications. pp. 4289–4295.
+  compact: Co-author, IEEE ACC 2024 — multi-agent control synthesis
+  links:
+    - { label: Read on IEEE Xplore, url: "https://ieeexplore.ieee.org/abstract/document/10644565/" }
 
+- date: 2023-05-05
+  title: Solutions Architect Intern — BrainChip (neuromorphic RL)
+  full: Ran <b class="ms-accent">RL</b> inference on <b class="ms-accent">neuromorphic</b> Akida hardware and simulated a robotic system on-chip — edge inference for robotics.
+  compact: BrainChip — neuromorphic RL inference for robotics
+  links:
+    - { label: Akida platform, url: "https://brainchip.com/" }
 
+- date: 2022-05-03
+  title: Best-BTP finalist, IIT Patna
+  full: Finalist for the Best B.Tech Project award — motion prediction of towed floating objects for ship maneuvering and military vessels.
+  compact: Best-BTP finalist, IIT Patna — towed-object motion prediction
+  links:
+    - { label: Project, url: "/projects/btechproj" }
+
+- date: 2022-01-11
+  title: Published at I-4AM 2022, IISc Bengaluru
+  full: Presented at IISc's International Conference on Industry 4.0 &amp; Advanced Manufacturing — robot operations in medical environments for transport and sanitation.
+  compact: Published at I-4AM 2022, IISc Bengaluru
+  links:
+    - { label: Certificate, url: "../pdfs/i4amcertificate.jpg" }
+
+- date: 2020-07-10
+  title: eYantra Robotics Competition — National Finalist
+  full: <b>Led</b> IIT Patna's team to National Finalist — top ~<b class="ms-accent">0.4%</b> of <b class="ms-accent">1,051</b> teams (Construct-O-Bot). "First team to represent all branches of IIT."
+  compact: eYantra National Finalist — top 0.4%, 1,051 teams (led IIT Patna)
+  links:
+    - { label: Watch the demo, url: "https://www.youtube.com/live/NCbEUZE8Mh8?si=cSnDjut960LlgZRw&t=5812" }
+    - { label: Certificate, url: "../pdfs/eyrc_certificate.pdf" }
+
+- date: 2020-04-10
+  title: eYSIP research internship, IIT Bombay
+  full: Selected under Prof. Kavi Arya (eYSIP, IIT Bombay) to build a simulator ecosystem for autonomous evaluation of the eYantra competition.
+  compact: eYSIP research internship, IIT Bombay (Prof. Kavi Arya)
+  links:
+    - { label: Certificate, url: "../imgs/news/eysip_internshipoffer.png" }
+
+- date: 2018-05-31
+  era: foundation
+  title: Cleared JEE Advanced → IIT Patna, B.Tech Mechanical
+  full: Cleared JEE Advanced — India's national engineering entrance (~1M+ candidates) — at <b class="ms-accent">99.4%ile</b>, earning admission to IIT Patna (B.Tech Mechanical).
+  compact: JEE Advanced 99.4%ile → IIT Patna, B.Tech Mechanical
+
+- date: 2017-05-31
+  era: foundation
+  title: Missed JEE Advanced — the setback that reset how I work
+  full: Fell short at <b class="ms-accent">96.85%ile</b> on the first attempt — the reset that reshaped how I prepare and work.
+  compact: Missed JEE Advanced (96.85%ile) — the setback that reset me
