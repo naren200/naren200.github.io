@@ -1,0 +1,30 @@
+{%- comment -%}
+  Single source of truth for a work / education / publication card.
+  Used by both the landing timeline (landing/work-exp.html) and the full
+  Experience page (experience/work.html), so the card markup lives in ONE place.
+
+  Params:
+    include.item      — a hash from _data/work.yml | education.yml | publication.yml
+    include.show_date  — true to render the date inside the card head (Experience page).
+                         Omit/false on the landing timeline, where the spine shows the date.
+    include.card_class — extra class on the card root: "landing-uia-card__container" on the
+                         landing timeline (reveal animation), "exp-card" on the Experience page.
+{%- endcomment -%}
+<div class="lw-card {{ include.card_class }}">
+  <div class="lw-top">
+    <span class="lw-logo">
+      <img src="{{ include.item.image.src | absolute_url }}" alt="{{ include.item.image.alt }}" />
+    </span>
+    <div class="lw-head">
+      <div class="lw-title"><strong>{{ include.item.title }}</strong>{% if include.item.present %}<span class="lw-now">Now</span>{% endif %}</div>
+      <div class="lw-company">{{ include.item.company }}</div>
+      {% if include.show_date and include.item.date %}<div class="lw-date">{{ include.item.date }}</div>{% endif %}
+    </div>
+  </div>
+  <ul class="lw-bullets">
+    {% assign description_lines = include.item.description | split: '\n' %}
+    {% for line in description_lines %}
+      <li>{{ line | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {% endfor %}
+  </ul>
+</div>

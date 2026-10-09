@@ -1,18 +1,20 @@
-- title: M.S. in Robotic and Autonomous Systems (with Honors)
+# Rendered on the Experience page via _includes/work-card.html (same bullet style as work.yml).
+# description = bullets separated by a literal  \n . <span class="lw-key">…</span> = proof accent only.
+- title: M.S. in Robotics & Autonomous Systems (with Honors)
   company: Arizona State University, Tempe, AZ
   image:
     src: /imgs/education/asu-logo.png
     alt: Arizona State University
   date: Aug '22 - May '24
-  description: "Career transitioned with challenging AI & ML courses. Researched on LLMs, RL, & control synthesis of Multi-Agent Systems under Prof. Zhe Xu." 
+  description: Graduated with honors—<span class="lw-key">A's in all 10 courses</span> across perception, ML, and autonomous driving. \n Researched <span class="lw-key">LLMs</span>, <span class="lw-key">RL</span>, and control synthesis of multi-agent systems under Prof. Zhe Xu.
 
 - title: Robotics Software Engineer Nanodegree
   company: Udacity
   image:
-    src: /imgs/education/uda-logo.jpeg
+    src: /imgs/education/uda-logo.png
     alt: Udacity
   date: Dec '22 - May '23
-  description: Awarded the Udacity Scholarship. Completed challenging robotic projects and received industry-recognized certification.
+  description: Awarded the <span class="lw-key">Udacity Scholarship</span>—completed the Robotics Software Engineer Nanodegree with industry-recognized certification.
 
 - title: B.Tech in Mechanical Engineering
   company: IIT Patna, India
@@ -20,4 +22,4 @@
     src: /imgs/education/iitp-logo.png
     alt: Indian Institute of Technology Patna
   date: Jul '18 - Aug '22
-  description: Capstone Project Recognized for Technical Excellence in Mechanical Engineering Department. Led IIT Patna's student autonomous mobile robot team to National (India) Finalist Status (99.7 percentile). Achieved 99.4 percentile in JEE Advanced (All India Rank 6973).
+  description: <span class="lw-key">JEE Advanced AIR 6973</span> (top 99.4%)—admitted to IIT Patna for Mechanical Engineering. \n Led IIT Patna's autonomous mobile-robot team to <span class="lw-key">National Finalist</span>; capstone recognized for technical excellence.

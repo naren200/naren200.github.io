@@ -1,0 +1,43 @@
+{%- comment -%}
+  SHARED career timeline (spine + year ruler + duration bars + cards).
+  One source for both the landing highlight timeline and the full Experience page.
+  Markup only — include _includes/work-timeline-js.html ONCE per page to drive every
+  timeline on it.
+
+  Params:
+    include.roles — array of role/education/publication hashes (each: title, company,
+                    date, image, optional tier/present). Dates live on the spine
+                    (year ruler + bar length ∝ tenure), never inside the card.
+{%- endcomment -%}
+<div class="lw-timeline">
+{% comment %} ---- YEAR RULER: span this group's earliest start → latest end / now ---- {% endcomment %}
+{% assign _minyr = 9999 %}
+{% assign _maxyr = 0 %}
+{% for item in include.roles %}
+  {% assign _p = item.date | split: '-' %}
+  {% assign _sy = _p[0] | strip | split: "'" | last | strip | prepend: '20' | plus: 0 %}
+  {% assign _er = _p[1] | strip %}
+  {% if _er == '' or _er == 'Present' %}
+    {% assign _ey = site.time | date: '%Y' | plus: 0 %}
+  {% else %}
+    {% assign _ey = _er | split: "'" | last | strip | prepend: '20' | plus: 0 %}
+  {% endif %}
+  {% if _sy < _minyr %}{% assign _minyr = _sy %}{% endif %}
+  {% if _ey > _maxyr %}{% assign _maxyr = _ey %}{% endif %}
+{% endfor %}
+<div class="lw-ruler" aria-hidden="true">
+{% assign _years = (_minyr.._maxyr) | reverse %}
+{% for y in _years %}
+  <span class="lw-year"><span class="lw-year-num">{{ y }}</span></span>
+{% endfor %}
+</div>
+{% for item in include.roles %}
+<div class="lw-item lw-{{ item.tier | default: 'base' }}{% if item.present %} lw-present{% endif %}" data-date="{{ item.date }}">
+  <!-- duration bar: overlaps the spine, centered on the card, length ∝ months held (shared scale, set by JS) -->
+  <div class="lw-axis">
+    <span class="lw-mass"><span class="lw-bar"></span></span>
+  </div>
+  {% include work-card.html item=item card_class="landing-uia-card__container" %}
+</div>
+{% endfor %}
+</div>

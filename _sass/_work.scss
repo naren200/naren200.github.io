@@ -1,212 +1,128 @@
-.work-item {
-  clear: both;
-  display: flow-root;   /* contain the floated date/logo without clipping the lifted card */
-  padding-bottom: 2em;
-  font-family: "San Francisco", sans-serif;
-  font-size: 21px; /* Adjust the font size as needed */
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPERIENCE PAGE (/experience/) — section headings, the Show-More expander, and
+// the card treatment. Cards themselves use the SHARED .lw-* component
+// (_includes/work-card.html), identical to the landing timeline; here we only give
+// that component a self-contained background + hover glow via card-treatment, so
+// the page needs none of the landing-only spine / reveal CSS.
+// ─────────────────────────────────────────────────────────────────────────────
 
-}
-
-.work-bubble {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  font-size: 2px; /* Adjust the font size as needed */
-}
-
-.work-bubble-with-date {
-  float: left;
-  padding-right: 20px;
-  width: 60 px;
-  text-align: center;
-  font-family: "San Francisco", sans-serif;
-}
-.work-bubble-with-date h6 {
-  font-size: 8px; /* Adjust the font size as needed for smaller screens */
-  text-transform: uppercase; /* Capitalize all text */
-  font-weight: bold; /* Make the font thicker */
-}
-
-.work-text {
-  font-family: "San Francisco", sans-serif;
-  overflow: hidden;
-  font-size: 12px; /* Adjust the font size as needed */
-  padding-right: 2px;
-
-}
-
-/* Styles for screens with a min width of 1200px (adjust as needed) */
-@media (min-width: 800px) {
-    .work-item {
-          clear: both;
-          display: flow-root;   /* contain the float without clipping the lifted card */
-          padding-bottom: 2em;
-          font-family: "San Francisco", sans-serif;
-          font-size: 21px; /* Adjust the font size as needed */
-        }
-
-    .work-bubble {
-        width: 130px;
-        height: 130px;
-        object-fit: cover;
-    }
-
-    .work-bubble-with-date {
-          float: left;
-          padding-right: 50px;
-          width: 120 px;
-          text-align: center;
-          font-family: "San Francisco", sans-serif;
-          font-size: 4px; /* Adjust the font size as needed */
-        }
-
-    .work-text {
-          font-family: "San Francisco", sans-serif;
-          overflow: hidden;
-          font-size: 21px; /* Adjust the font size as needed */
-        }
-
-    .work-bubble-with-date h6 {
-          font-size: 18px; /* Larger font size for larger screens */
-          text-transform: uppercase; /* Capitalize all text */
-          font-weight: bold; /* Make the font thicker */
-      }
-    
-}
-
-
-// Default heading size for smaller screens
+// Section headings
 h4.page-heading {
-  font-size: 23px; // Default font size for smaller screens
+  font-size: 23px;
   font-family: sans-serif;
 }
 h4.mb-3 {
-  font-size: 18px; // Default font size for smaller screens
+  font-size: 18px;
 }
 
-
-// Adjust heading size for medium-sized screens (768px partition)
 @media (min-width: 768px) {
-  h4.page-heading {
-    font-size: 26px; // Adjust font size for medium-sized screens
-  }
-  h4.mb-3 {
-    font-size: 21px; // Default font size for smaller screens
-  }
-
+  h4.page-heading { font-size: 26px; }
+  h4.mb-3 { font-size: 21px; }
 }
-
-// Adjust heading size for larger screens (1200px partition)
 @media (min-width: 1200px) {
-  h4.page-heading {
-    font-size: 30px; // Adjust font size for larger screens
-  }
-  h4.mb-3 {
-    font-size: 24px; // Default font size for smaller screens
-  }
-
-}
- 
-.uia-card__container{
-  @include card-treatment;
-  display: grid;
-  gap: var(--uia-card-content-gap, .5rem);
-  padding: var(--uia-card-padding, 1rem 1.75rem);
-
-  /* keep the work text above the glossy sheen overlay */
-  > * {
-    position: relative;
-    z-index: 2;
-  }
-  }
-  
-.uia-card__container::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: var(--uia-card-border-radius, 10px); /* Adjust the radius as needed */
-
-    width: 100%;
-    height: 100%;
-    backdrop-filter: blur(10px); /* Adjust the blur radius as needed */
-    z-index: -1; /* Ensure the overlay is behind the content */
+  h4.page-heading { font-size: 30px; }
+  h4.mb-3 { font-size: 24px; }
 }
 
-/* New styles for expandable sections */
-.expandable-section {
-  position: relative;
+// Work uses the SHARED career timeline (_includes/work-timeline.html); Education &
+// Publications use plain stacked .lw-* cards. All card styling is the global .lw-*
+// rules in _landing.scss — only the layout + the collapse control live here.
+
+// Logos sit free on the dark card — same treatment as the landing (no white tile,
+// no padding box). Inherits the base .lw-logo rules in _landing.scss.
+
+// ── Education / Publications: stacked cards (no spine, date shown in the head) ──
+.exp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+// date under the company inside the card head (these cards have no spine ruler)
+.exp-stack .lw-date { margin-top: 6px; }
+
+// ── Modern collapse: content clips under a glossy bottom-up cover with a floating
+//    "Show more" pill. JS (scripts.html) toggles .is-collapsed and drops the control
+//    via .exp-collapse--nofold when a section is too short to need folding. ──
+.exp-collapse { position: relative; }
+
+.exp-collapse.is-collapsed .exp-collapse__inner {
+  max-height: var(--exp-collapse-max, 560px);
+  overflow: hidden;
 }
 
-.hidden-content {
-  display: none;
-  opacity: 0;
-  transition: opacity 0.4s ease-in-out, transform 0.3s ease-in-out;
-  transform: translateY(10px);
-}
-
-.hidden-content.visible {
-  display: block;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Improved responsive styling for "Show More" button */
-.show-more-btn {
-  display: block;
-  margin: 20px auto;
-  padding: 8px 20px; /* Slightly smaller padding for better responsiveness */
-  background: linear-gradient(135deg, rgba(0, 2, 53, 0.3), rgba(78, 161, 255, 0.15));
-  color: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: "San Francisco", sans-serif;
-  font-size: 1em; /* Adjusting font size dynamically */
-  font-weight: 600;
-  text-transform: uppercase;
-  transition: all 0.4s ease;
-  backdrop-filter: blur(32px);
-  box-shadow: 0 0 10px rgba(78, 161, 255, 0.2), 0 0 20px rgba(78, 161, 255, 0.15) inset;
-}
-
-/* Ensure button scales down on smaller screens */
-@media (max-width: 768px) {
-  .show-more-btn {
-    font-size: 0.9em; /* Reduce font size slightly */
-    padding: 6px 18px; /* Adjust padding */
-  }
-}
-
-@media (max-width: 480px) {
-  .show-more-btn {
-    font-size: 0.85em; /* Further reduce font size for small devices */
-    padding: 5px 15px;
-  }
-}
-
-/* Hover effect */
-.show-more-btn:hover {
-  background: linear-gradient(135deg, rgba(0, 2, 53, 0.5), rgba(78, 161, 255, 0.3));
-  border-color: rgba(78, 161, 255, 0.5);
-  box-shadow: 0 0 15px rgba(78, 161, 255, 0.4), 0 0 25px rgba(78, 161, 255, 0.25) inset;
-  transform: scale(1.05);
-}
-
-/* Add fade effect for hidden items */
-.hidden-content::before {
-  content: '';
+// the glossy cover — a smooth bottom-up fade of the clipped content into the page.
+// Height is set by JS (--exp-fade-h ≈ half the first hidden card) so the fade always
+// lands over the peeking 3rd card, never as a flat band in empty space.
+.exp-collapse.is-collapsed::after {
+  content: "";
   position: absolute;
-  top: -50px;
   left: 0;
   right: 0;
-  height: 50px;
-  // background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 255, 255, 0.15));
+  bottom: 0;
+  height: var(--exp-fade-h, 200px);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    #000 0%,
+    rgba(0,0,0,.96) 14%,
+    rgba(0,0,0,.82) 32%,
+    rgba(0,0,0,.52) 55%,
+    rgba(0,0,0,.22) 78%,
+    rgba(0,0,0,0) 100%
+  );
+}
+// no cover / no clip once a short section is flagged as not needing it
+.exp-collapse--nofold .exp-collapse__inner { max-height: none; overflow: visible; }
+.exp-collapse--nofold::after,
+.exp-collapse--nofold .exp-more { display: none; }
+
+// the floating glossy pill, centered on the cover while collapsed
+.exp-more {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 600 12.5px/1 "San Francisco", sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #eaf1fb;
+  border: 1px solid rgba(78,161,255,.42);
+  background: linear-gradient(135deg, rgba(14,20,32,.92), rgba(78,161,255,.22));
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px -10px rgba(78,161,255,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .2s ease;
+}
+.exp-more:hover {
+  transform: translateX(-50%) translateY(-2px);
+  border-color: rgba(78,161,255,.7);
+  background: linear-gradient(135deg, rgba(18,26,42,.95), rgba(78,161,255,.34));
+  box-shadow: 0 14px 34px -10px rgba(78,161,255,.75), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.exp-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+// chevron ▾ — flips when expanded
+.exp-more__chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .25s ease;
 }
 
-.hidden-content.visible::before {
-  opacity: 1;
+// expanded: the pill leaves the cover and sits centered in flow; label/chevron flip
+.exp-collapse:not(.is-collapsed) .exp-more {
+  position: static;
+  transform: none;
+  margin: 16px auto 0;
 }
+.exp-collapse:not(.is-collapsed) .exp-more:hover { transform: translateY(-2px); }
+.exp-collapse:not(.is-collapsed) .exp-more__chev { transform: translateY(1px) rotate(-135deg); }

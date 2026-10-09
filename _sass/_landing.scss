@@ -81,10 +81,13 @@
 // Gated behind html.js so a JS failure (or JS disabled) degrades to the
 // content simply being visible, never blank. About sits right below the
 // fold, so it stays visible by default — only cards/footer arrive on scroll.
-html.js .landing-uia-card__container,
-html.js .landing-project.landing-card,
-html.js .connect-text,
-html.js .connect-chamada {
+// Scoped to body.landing: the reveal IntersectionObserver lives in landing.html, so
+// on other pages that reuse .landing-uia-card__container (e.g. the Experience timeline)
+// the cards must NOT start hidden — nothing would ever reveal them.
+html.js body.landing .landing-uia-card__container,
+html.js body.landing .landing-project.landing-card,
+html.js body.landing .connect-text,
+html.js body.landing .connect-chamada {
 	opacity: 0;
 	transform: translateY(22px);
 }
@@ -826,8 +829,12 @@ footer i:hover {
 	flex: none;
 	width: 64px;
 	height: 64px;
-	display: grid;
-	place-items: center;
+	/* flex (not grid) centers the image in the real 64px box — a grid auto-row
+	   inflated to the image's min-content height (~96px) and pushed it down,
+	   clipping the bottom of square logos under overflow:hidden. */
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	overflow: hidden;
 	font-size: 0; /* suppress alt-text overflow if a logo ever fails to load */
 }

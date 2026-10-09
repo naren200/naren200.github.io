@@ -1,71 +1,78 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SINGLE SOURCE OF TRUTH for professional experience.
+# Consumed by BOTH:
+#   • the landing timeline  (_includes/landing/work-exp.html → filters `landing: true`)
+#   • the full Experience page (_includes/experience/work.html → renders every role)
+# Card markup lives once in _includes/work-card.html. Do NOT duplicate roles elsewhere.
+#
+# Copy rules (see brand/brand.md):
+#   • description = bullets separated by a literal  \n  — one outcome per bullet, results first.
+#   • <span class="lw-key">…</span>  = the signal-blue PROOF accent. ONLY for a hard number,
+#     a named artifact (ROS 2, Kalman filter, YOLO…), or the domain noun. Never a phrase.
+#   • **bold**  = ownership/scope claims (Sole engineer, Led…) — bold, but NOT the blue accent.
+#   • landing: true  → surfaces on the landing timeline.  tier: hero|base  → landing emphasis.
+#   • present: true  → current role (adds the live "Now" badge).
+# ─────────────────────────────────────────────────────────────────────────────
+
 - title: First Robotics & ML Engineer
   company: Sensetics (UC Berkeley spin-out)
+  landing: true
+  tier: hero
+  present: true
   image:
     src: /imgs/work/sensetics.png
     alt: Sensetics — UC Berkeley spin-out
   date: May '26 - Present
-  description: First engineer at a UC Berkeley spin-out giving humanoid robots a sense of touch—owning the sensing stack end to end, from signal processing and ML to embedded and hardware integration. Turn frontier research into systems that run on real robots—the physical layer where perception meets contact.
+  description: First engineer at a UC Berkeley spin-out giving <span class="lw-key">humanoid robots</span> a <span class="lw-key">sense of touch</span>—owning the sensing stack end to end, from signal processing and ML to embedded and hardware integration. \n Turn frontier research into systems that run on real robots—the physical layer where perception meets contact.
 
 - title: Robotics Software Engineer
   company: DreamFace Technologies, Denver, USA
+  landing: true
+  tier: hero
   image:
-    src: /imgs/work/dreamface.jpg
+    src: /imgs/work/dreamface.png
     alt: DreamFace Technologies
   date: Mar '25 - Apr '26
-  description: Led the ROS 1 → ROS 2 migration of the robot's software stack and built an LLM-driven behavior engine on ROS 2 lifecycle nodes with per-node health diagnostics. Built the embedded layer—a micro-ROS framework on Teensy 4.0 driving ZLAC motor control over RS485, with Dynamixel & Feetech motors daisy-chained under ros2_control. Established CI/CD on Bitbucket Pipelines + Docker and helped design AWS IoT Greengrass infrastructure for fleet-level deployment, remote updates, and system management.
+  description: Led the ROS 1 → <span class="lw-key">ROS 2</span> migration of the robot's software stack and built an <span class="lw-key">LLM-driven behavior engine</span> on ROS 2 lifecycle nodes with per-node health diagnostics. \n Built the embedded layer—a <span class="lw-key">micro-ROS</span> framework on Teensy 4.0 driving ZLAC motor control over RS485, Dynamixel & Feetech motors daisy-chained under ros2_control. \n Shipped to the fleet—CI/CD on Bitbucket Pipelines + Docker and AWS IoT Greengrass for remote updates and fleet-wide deployment.
 
 - title: Robotics Software Engineer
-  company: Padma Agrobotics, Mesa, AZ
+  company: Padma Agrobotics (USDA-funded startup), Mesa, AZ
+  landing: true
+  tier: base
   image:
-    src: /imgs/work/agrobotics.jpeg
+    src: /imgs/work/agrobotics.png
     alt: Agrobotics
   date: May '24 - Oct '24
-  description: Sole software, ML, and robotics engineer on a 2-month on-site build under a semiconductor-veteran CEO. Hit ≤ 0.3 cm localization accuracy on a working farm tractor—despite heavy wheel slip and uneven acceleration—by fusing GPS and wheel encoders through a fine-tuned Kalman filter, validated against manually measured ground truth. Fixed unreliable detection under changing field light by collecting a new on-field dataset and fine-tuning a YOLO detector. Designed the robot's control architecture in Embedded C++ on PLC—motor control, encoders, solenoids, and pumps, joystick-driven—with an IO-Link master integrated over Ethernet/IP and EtherCAT across 3+ sensor modules.
+  description: Hit <span class="lw-key">≤ 0.3 cm</span> localization accuracy on a working farm tractor—despite heavy wheel slip and uneven acceleration—by fusing GPS + wheel encoders through a fine-tuned <span class="lw-key">Kalman filter</span>, validated against manually measured ground truth. \n Fixed unreliable detection under changing field light by collecting a new on-field dataset and fine-tuning a <span class="lw-key">YOLO</span> detector for the conditions it was failing on. \n **Sole software/ML/robotics engineer** under a semiconductor-veteran CEO—designed the robot's control architecture in Embedded C++ on PLC (motor control, encoders, solenoids, pumps, joystick-driven), with an IO-Link master over Ethernet/IP + EtherCAT across 3+ sensor modules.
 
-- title: Graduate Research Volunteer (Zhe Xu Lab)
-  company: Arizona State University, Tempe, AZ
+- title: Graduate Research Volunteer
+  company: Zhe Xu Lab, Arizona State University, Tempe, AZ
   image:
     src: /imgs/work/asu-logo.png
-    alt: Zhe Xu Lab
+    alt: Zhe Xu Lab, ASU
   date: Nov '22 - May '24
-  description: Implemented Differential Control Synthesis for Multi-Agent Systems. Devised ROS1 Nodes for perception and RL Architecture with the Hello Robot Strech R1.
+  description: Implemented <span class="lw-key">differential control synthesis</span> for multi-agent systems in Prof. Zhe Xu's lab—work that became an <span class="lw-key">IEEE ACC 2024</span> publication (co-author). \n Built <span class="lw-key">ROS</span> perception nodes and an <span class="lw-key">RL</span> control architecture on the Hello Robot Stretch RE1.
 
-- title: Robotics & AI Solutions Architect Intern (AI Specialist)
-  company: Brainchip, Laguna Hills, CA
+- title: AI Solutions Architect Intern
+  company: BrainChip, Laguna Hills, CA
   image:
-    src: /imgs/work/brainchip.jpg
-    alt: Brainchip
+    src: /imgs/work/brainchip.png
+    alt: BrainChip
   date: May '23 - Aug '23
-  description: Prototyped a novel Self-Balancing Bot controlled through a AI-architecture entirely from the ground up and expedited development by 40%.
+  description: Prototyped a self-balancing bot from the ground up, controlled by a <span class="lw-key">Q-Learning</span> RL policy running on the <span class="lw-key">AKD1000</span> neuromorphic chip. \n Built the 3D CAD models and ROS joint control that drove the physical platform. \n Ported the model from TensorFlow to BrainChip's <span class="lw-key">MetaTF</span> framework to run inference on-chip.
 
-- title: Robotic Software Engineer Intern (Embedded C Specialist + VRep)
-  company: e-Yantra Robotic Internship Program, IIT Bombay, MoE of India
-  image:
-    src: /imgs/work/iitb-logo.png
-    alt: e-Yantra 
-  date: May '20 - Aug '20
-  description: I was among 95 students (97.76 Percentile) to be awarded the e-Yantra Summer Internship Program at IIT Bombay. Developed an innovative automation algorithm for streamlining robotic processes.
-
-- title: Robotics Engineer 
-  company: e-Yantra Robotic Educational Program, IIT Bombay, MoE of India
+- title: Robotics Engineer & Summer Research Intern
+  company: e-Yantra, IIT Bombay (Ministry of Education, India)
   image:
     src: /imgs/work/eyantra-logo.png
-    alt: e-Yantra
+    alt: e-Yantra, IIT Bombay
   date: Oct '19 - Aug '20
-  description: Represented IIT Patna on National Stage & Awarded National Finalists (99.7 Percentile) at e-Yantra  funded by Ministry of Education, India. Recognized for technical excellence, offered Summer Internship at IIT Bombay.
+  description: Led IIT Patna's team to <span class="lw-key">National Finalist</span> at the e-Yantra Robotics Competition—<span class="lw-key">4th place</span> of 1,051 teams—building an autonomous transport robot with vision, pick-and-place, and A*/Dijkstra path planning. \n Selected for the e-Yantra Summer Internship (eYSIP) at IIT Bombay under Prof. Kavi Arya—built a simulator ecosystem for autonomous evaluation of eYRC tasks. \n First team to represent all branches of IIT Patna on the national stage.
 
 - title: Mechanical Engineer Intern
-  company: Neyveli Lignite Corporation, Neyveli, TamilNadu
+  company: Neyveli Lignite Corporation, Tamil Nadu, India
   image:
     src: /imgs/work/nlc.png
-    alt: NLC
+    alt: Neyveli Lignite Corporation
   date: May '19 - Aug '19
-  description: Led team to assess and maintain water circulating pump through coatings. Research Survey on Improved circulating water pump efficiency with a payback period of < 2 months.
-
-# - title: Robotics Engineer 
-#   company: ABU Robocon 2020, India
-#   image:
-#     src: /imgs/landing/robo.webp
-#     alt: e-Yantra
-#   date: Jan '19 - Feb '20
-#   description: Directed team efforts, achieved top 15 (national) in ABU Robocon Stage 1 through innovative robot design. Engineered precise movement for the Pass Robot through Omini-wheeled robot and modeled a throwing design with Catapult mechanism using pneumatics.
+  description: Led a team assessing and recoating circulating-water pumps to improve wear performance. \n Polymer coating raised pump efficiency from <span class="lw-key">84.17%</span> to <span class="lw-key">88.42%</span>, with a payback period under 2 months.

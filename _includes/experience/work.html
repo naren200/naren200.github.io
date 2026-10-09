@@ -1,140 +1,55 @@
-
 <div class="page-content">
     <div class="wrapper">
-        <div class="work">
+        <div class="work exp-work">
 
-            <!-- Experience Section -->
+            <!-- Professional Experience — full history on the same timeline as the landing highlights -->
             <br><h4 class="page-heading"><strong>PROFESSIONAL EXPERIENCE</strong></h4><br>
-            <div class="expandable-section">
-                {% for item in site.data.work limit:2 %}
-                <div class="work-item">
-                    <div class="work-bubble-with-date">
-                        <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                        {% if item.date %}
-                        <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                        {% endif %}
-                    </div>
-                    <div class="uia-card__container">
-                        <p class="work-text">
-                            <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                            &mdash;
-                            {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                        </p>
-                    </div>
+            <div class="exp-collapse is-collapsed">
+                <div class="exp-collapse__inner">
+                    {% include work-timeline.html roles=site.data.work %}
                 </div>
-                {% endfor %}
-                
-                <div class="hidden-content">
-                    {% for item in site.data.work offset:2 %}
-                    <div class="work-item">
-                        <!-- Same structure as above -->
-                        <div class="work-bubble-with-date">
-                            <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                            {% if item.date %}
-                            <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                            {% endif %}
-                        </div>
-                        <div class="uia-card__container">
-                            <p class="work-text">
-                                <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                                &mdash;
-                                {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                            </p>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                <button class="show-more-btn">Show More</button>
+                <button class="exp-more" type="button" aria-expanded="false">
+                    <span class="exp-more__label">Show more</span>
+                    <span class="exp-more__chev" aria-hidden="true"></span>
+                </button>
             </div>
             <hr>
 
-            <!-- Education Section -->
-            <br>
-            <h4 class="page-heading"><strong>EDUCATION</strong></h4><br>
-            <div class="expandable-section">
-                {% for item in site.data.education limit:2 %}
-                <div class="work-item">
-                    <div class="work-bubble-with-date"> 
-                        <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                        {% if item.date %}
-                        <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                        {% endif %}
-                    </div>
-                    <div class="uia-card__container">
-                        <p class="work-text">
-                            <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                            &mdash;
-                            {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                        </p>
+            <!-- Education — stacked cards -->
+            <br><h4 class="page-heading"><strong>EDUCATION</strong></h4><br>
+            <div class="exp-collapse is-collapsed">
+                <div class="exp-collapse__inner">
+                    <div class="exp-stack">
+                        {% for item in site.data.education %}
+                        {% include work-card.html item=item show_date=true card_class="landing-uia-card__container" %}
+                        {% endfor %}
                     </div>
                 </div>
-                {% endfor %}
-                
-                <div class="hidden-content">
-                    {% for item in site.data.education offset:2 %}
-                    <div class="work-item">
-                        <div class="work-bubble-with-date"> 
-                            <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                            {% if item.date %}
-                            <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                            {% endif %}
-                        </div>
-                        <div class="uia-card__container">
-                            <p class="work-text">
-                                <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                                &mdash;
-                                {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                            </p>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                <button class="show-more-btn">Show More</button>
+                <button class="exp-more" type="button" aria-expanded="false">
+                    <span class="exp-more__label">Show more</span>
+                    <span class="exp-more__chev" aria-hidden="true"></span>
+                </button>
             </div>
-
-            <!-- Publications Section -->
             <hr>
+
+            <!-- Publications — stacked cards -->
             <br><h4 class="page-heading"><strong>PUBLICATIONS</strong></h4><br>
-            <div class="expandable-section">
-                {% for item in site.data.publication limit:2 %}
-                <div class="work-item">
-                    <div class="work-bubble-with-date">
-                        <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                        {% if item.date %}
-                        <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                        {% endif %}
-                    </div>
-                    <div class="uia-card__container">
-                        <p class="work-text">
-                            <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                            &mdash;
-                            {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                        </p>
+            <div class="exp-collapse is-collapsed">
+                <div class="exp-collapse__inner">
+                    <div class="exp-stack">
+                        {% for item in site.data.publication %}
+                        {% include work-card.html item=item show_date=true card_class="landing-uia-card__container" %}
+                        {% endfor %}
                     </div>
                 </div>
-                {% endfor %}
-                
-                <div class="hidden-content">
-                    {% for item in site.data.publication offset:2 %}
-                    <div class="work-item">
-                        <div class="work-bubble-with-date">
-                            <img src="{{ item.image.src | absolute_url }}" alt="{{ item.image.alt }}" class="work-bubble"/>
-                            {% if item.date %}
-                            <h6 style="font-size: 3; font-family: sans-serif;">{{ item.date }}</h6>
-                            {% endif %}
-                        </div>
-                        <div class="uia-card__container">
-                            <p class="work-text">
-                                <strong>{{ item.title }}</strong> | <em>{{ item.company }}</em>
-                                &mdash;
-                                {{ item.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-                            </p>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                <button class="show-more-btn">Show More</button>
+                <button class="exp-more" type="button" aria-expanded="false">
+                    <span class="exp-more__label">Show more</span>
+                    <span class="exp-more__chev" aria-hidden="true"></span>
+                </button>
             </div>
+
         </div>
     </div>
 </div>
+
+{% include work-timeline-js.html %}

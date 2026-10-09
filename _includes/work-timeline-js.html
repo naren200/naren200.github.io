@@ -1,0 +1,82 @@
+<script>
+/* Drives EVERY .lw-timeline on the page (landing has one; the Experience page has
+   several). Include once per page, after the timelines. Scopes items + year ticks to
+   each timeline so durations and labels never bleed across sections. */
+(function () {
+  var MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  var now = new Date();
+  var BAR_MARGIN = 0.12;   // fraction of a card's own height kept clear of the bar
+  var BAR_MIN    = 0.08;   // floor so a short role stays visible
+  var LABELS_PER_SIDE = 2; // year-dots labeled above / below each card anchor
+
+  function parsePart(s) {
+    s = (s || '').trim();
+    if (!s || /present|now|current/i.test(s)) return now;
+    var m = s.match(/([A-Za-z]{3})[a-z]*\s*'?(\d{2,4})/);
+    if (!m) return null;
+    var mo = MONTHS[m[1].toLowerCase()];
+    if (mo == null) return null;
+    var yr = parseInt(m[2], 10);
+    if (yr < 100) yr += 2000;
+    return new Date(yr, mo, 1);
+  }
+  function monthsBetween(range) {
+    var parts = (range || '').split(/[-–—]/);
+    var a = parsePart(parts[0]);
+    var b = parsePart(parts[1] != null ? parts[1] : 'Present');
+    if (!a || !b) return null;
+    return Math.max(1, Math.round((b - a) / (1000 * 60 * 60 * 24 * 30.44)));
+  }
+  function barFill(timeline) {
+    var v = parseFloat(getComputedStyle(timeline).getPropertyValue('--lw-bar-fill'));
+    return isNaN(v) ? 0.85 : v;
+  }
+
+  var timelines = [].slice.call(document.querySelectorAll('.lw-timeline'));
+
+  function layout() {
+    timelines.forEach(function (timeline) {
+      var items = [].slice.call(timeline.querySelectorAll('.lw-item'));
+      var years = [].slice.call(timeline.querySelectorAll('.lw-year'));
+      var data  = items.map(function (el) { return monthsBetween(el.getAttribute('data-date')); });
+
+      // ---- duration bars: one shared scale per timeline, measured from its tallest card ----
+      var fill = barFill(timeline), maxMonths = 0, tallest = 0;
+      items.forEach(function (el, i) {
+        var card = el.querySelector('.lw-card');
+        if (data[i] != null && data[i] > maxMonths) maxMonths = data[i];
+        if (card && card.offsetHeight > tallest) tallest = card.offsetHeight;
+      });
+      var scale = (maxMonths > 0 && tallest > 0) ? (fill * tallest / maxMonths) : 0;
+      items.forEach(function (el, i) {
+        var months = data[i], bar = el.querySelector('.lw-bar'), axis = el.querySelector('.lw-axis'), card = el.querySelector('.lw-card');
+        if (months == null || !bar || !card) { if (axis) axis.style.display = 'none'; return; }
+        var cardH = card.offsetHeight, h = months * scale;
+        h = Math.min(h, cardH * (1 - BAR_MARGIN));
+        h = Math.max(h, cardH * BAR_MIN);
+        el.style.setProperty('--mass-h', Math.round(h) + 'px');
+      });
+
+      // ---- year numbers: label only the dots nearest each card ----
+      if (!years.length) return;
+      years.forEach(function (y) { y.classList.remove('is-labeled'); });
+      var yPos = years.map(function (y) { var r = y.getBoundingClientRect(); return r.top + r.height / 2; });
+      items.forEach(function (el) {
+        var card = el.querySelector('.lw-card');
+        if (!card) return;
+        var r = card.getBoundingClientRect(), anchor = r.top + r.height / 2;
+        var above = [], below = [];
+        years.forEach(function (y, j) { (yPos[j] <= anchor ? above : below).push({ i: j, d: Math.abs(yPos[j] - anchor) }); });
+        above.sort(function (a, b) { return a.d - b.d; });
+        below.sort(function (a, b) { return a.d - b.d; });
+        above.slice(0, LABELS_PER_SIDE).forEach(function (o) { years[o.i].classList.add('is-labeled'); });
+        below.slice(0, LABELS_PER_SIDE).forEach(function (o) { years[o.i].classList.add('is-labeled'); });
+      });
+    });
+  }
+
+  layout();
+  window.addEventListener('load', layout);
+  window.addEventListener('resize', layout);
+})();
+</script>
