@@ -20,13 +20,29 @@
         "work",
         "about",
         // ── Landing redesign (instrument direction) — appended last. ──────────
-        //    Source order is load-bearing here: rd-research and rd-timeline
-        //    redefine several selectors that ALSO exist in legacy _landing.scss
-        //    at identical specificity (e.g. .research-card, .research-venue,
-        //    .research-card__title, .research-earlier a, .lw-title, .lw-now,
-        //    .lw-small .lw-date). Because specificity ties, whichever loads last
-        //    wins — so these must stay imported AFTER "landing". Do not reorder.
-        //    (Most rd-* rules use net-new .rd-* classes and don't collide.) ────
+        //    Source order is STILL load-bearing: rd-research and rd-timeline
+        //    redefine selectors that ALSO exist in legacy _landing.scss at
+        //    identical specificity, and these must stay imported AFTER "landing"
+        //    so the rd-* values win the tie. Do not reorder.
+        //
+        //    REMAINING collisions (legacy sets EXTRA properties the rd-* block
+        //    does not, so the legacy block is kept and only coexists — rd still
+        //    needs source order to win the SHARED properties):
+        //      .research-card        (legacy-only border-inline-start accent)
+        //      .research-card:hover  (legacy-only border-inline-start-color)
+        //      .research-earlier     (legacy-only padding-inline-start / margin)
+        //      .lw-title             (legacy-only size/weight/color !important/…)
+        //      .lw-now               (legacy-only layout: inline-flex/gap/…)
+        //      .lw-date              (legacy-only font-size/weight/text-transform)
+        //      .lw-small .lw-date    (legacy-only condensed font-size)
+        //      .lw-hero .lw-card     (legacy-only padding/transition)
+        //
+        //    FULLY-SHADOWED legacy duplicates (legacy props ⊆ rd props) were
+        //    REMOVED from _landing.scss — source order is no longer load-bearing
+        //    for them: .research-venue, .research-card__title,
+        //    .research-card__meta(+strong), .research-card__desc,
+        //    .research-card__cta(+:hover/span), .research-earlier a(+:hover).
+        //    (Most other rd-* rules use net-new .rd-* classes and don't collide.)
         "rd-tokens",
         "rd-base",
         "rd-projects",

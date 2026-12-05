@@ -1348,47 +1348,10 @@ animation: blink 2ms; /* Blink animation twice with 2ms gap */
 	border-inline-start-color: var(--accent);
 	background: var(--card-bg-hover);
 }
-.research-venue {
-	display: inline-block;
-	margin-bottom: 16px;
-	color: var(--accent);
-	font-weight: 700;
-	font-size: 12px;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
-.research-card__title {
-	margin: 0 0 10px;
-	font-family: Georgia, "Times New Roman", serif;
-	font-weight: 700;
-	font-size: 1.35rem;
-	line-height: 1.28;
-	color: var(--ink);
-}
-.research-card__meta {
-	margin: 0 0 14px;
-	font-size: 0.9rem;
-	color: var(--ink-3);
-}
-.research-card__meta strong { color: var(--ink-2); font-weight: 600; }
-.research-card__desc {
-	margin: 0 0 24px;
-	font-size: 1rem;
-	line-height: 1.6;
-	color: var(--ink-2);
-}
-.research-card__cta {
-	align-self: flex-start;
-	color: var(--accent);
-	font-weight: 600;
-	font-size: 0.95rem;
-	text-decoration: none;
-	border-bottom: 1px solid transparent;
-	transition: border-color .2s ease;
-}
-.research-card__cta:hover { border-bottom-color: var(--accent); }
-.research-card__cta span { display: inline-block; transition: transform .2s ease; }
-.research-card__cta:hover span { transform: translateX(3px); }
+// NOTE: .research-venue, .research-card__title, .research-card__meta(+strong),
+// .research-card__desc, and .research-card__cta(+:hover/span) were REMOVED here —
+// they were fully shadowed by _rd-research.scss (every legacy property is also
+// set there, so source order already made the rd-* values win). See naren200.scss.
 
 .research-earlier {
 	margin: 18px 0 0;
@@ -1397,8 +1360,7 @@ animation: blink 2ms; /* Blink animation twice with 2ms gap */
 	line-height: 1.55;
 	color: var(--ink-3);
 }
-.research-earlier a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hairline); }
-.research-earlier a:hover { color: var(--accent); border-bottom-color: var(--accent-soft); }
+// NOTE: .research-earlier a (+:hover) removed — fully shadowed by _rd-research.scss.
 
 @media (max-width: 820px) {
 	.research-card { padding: 24px 22px 26px; }
