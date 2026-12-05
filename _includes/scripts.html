@@ -22,120 +22,52 @@ $(function () {
 </script>
 
 <script>
-    function rotateImage(deg, duration, callback) {
-      const image = document.getElementById('rotating-image');
-      const step = 1; // Rotation step in degrees
-      let currentDeg = 0;
-      const direction = deg > 0 ? 1 : -1;
-  
-      function rotateStep() {
-        if ((direction === 1 && currentDeg < deg) || (direction === -1 && currentDeg > deg)) {
-          currentDeg += step * direction;
-          image.style.transform = `rotate(${currentDeg}deg)`;
-          setTimeout(rotateStep, duration);
+    // Back-to-top button. Guarded: the landing (and about) use a footer that has
+    // no #scrollTopButton, so this element is absent there — bail rather than throw.
+    const scrollTopButton = document.getElementById("scrollTopButton");
+    if (scrollTopButton) {
+      // Show the button when the user scrolls down
+      window.addEventListener("scroll", () => {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+          scrollTopButton.style.display = "block";
         } else {
-          if (typeof callback === 'function') {
-            callback();
-          }
+          scrollTopButton.style.display = "none";
         }
-      }
-  
-      rotateStep();
-    }
-  
-    function startRotationSequence() {
-      rotateImage(15, 4, () => {
-        rotateImage(-15, 4, () => {
-          setTimeout(() => {
-            startRotationSequence();
-          }, 300);
-        });
+      });
+
+      // Scroll to the top when the button is clicked
+      scrollTopButton.addEventListener("click", () => {
+        document.body.scrollTop = 0; // For Safari
+        document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
       });
     }
-  
-    startRotationSequence();
   </script>
-  
-  <script>
-    document.getElementById('play-button').addEventListener('click', function() {
-      var element = this;
-      element.classList.remove('bounce-animation'); // Remove the class first
-      void element.offsetWidth; // Trigger reflow to apply class removal
-      element.classList.add('bounce-animation'); // Add the class back
-      document.getElementById('person1').play();
-    });
-  </script>
-    
-  <audio id="person1" >
-    <source src="../imgs/name.aac" type="audio/aac">
-  Your browser does not support the audio element.
-  </audio>
-  
 
   <script>
-    const scrollTopButton = document.getElementById("scrollTopButton");
-  
-    // Show the button when the user scrolls down
-    window.addEventListener("scroll", () => {
-      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-        scrollTopButton.style.display = "block";
-      } else {
-        scrollTopButton.style.display = "none";
-      }
-    });
-  
-    // Scroll to the top when the button is clicked
-    scrollTopButton.addEventListener("click", () => {
-      document.body.scrollTop = 0; // For Safari
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
-    });
-  </script>
-  
-  <script>
-    var lastScrollTop = 0;
-  
-    window.addEventListener("scroll", function() {
-      var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-      if (currentScroll > lastScrollTop) {
-        // Scroll down, hide the navbar
-        document.querySelector(".navbar").style.top = "-100px";
-      } else {
-        // Scroll up, show the navbar
-        document.querySelector(".navbar").style.top = "0";
-      }
-      lastScrollTop = currentScroll;
-    });
-  </script>
-  
+    // Sitewide navbar hide-on-scroll-down. The landing page runs its own, richer
+    // navbar handler (absolute↔fixed + threshold), so skip this one there to avoid
+    // two listeners fighting over .navbar style.top. Other layouts rely on this.
+    if (!document.body.classList.contains("landing")) {
+      var lastScrollTop = 0;
 
-  <!-- Landing Page -->
-  <script>
-    // Function to start scrolling and fade out the arrow
-    function startScroll() {
-        document.body.classList.add('scrolling'); // Add scrolling class to body
-        document.getElementById('arrow').style.opacity = '0.5'; // Hide arrow
+      window.addEventListener("scroll", function() {
+        var navbar = document.querySelector(".navbar");
+        if (!navbar) return;
+        var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+        if (currentScroll > lastScrollTop) {
+          // Scroll down, hide the navbar
+          navbar.style.top = "-100px";
+        } else {
+          // Scroll up, show the navbar
+          navbar.style.top = "0";
+        }
+        lastScrollTop = currentScroll;
+      });
     }
-
-    // Function to toggle arrow visibility
-    function toggleArrow() {
-        var arrow = document.getElementById('arrow');
-        arrow.style.opacity = arrow.style.opacity === '1' ? '0' : '1';
-    }
-
-    // Blink the arrow every 1 second
-    var blinkInterval = setInterval(toggleArrow, 1000);
-
-    // Wait for 2 seconds and then start scrolling
-    setTimeout(function() {
-        clearInterval(blinkInterval); // Stop blinking
-        startScroll(); // Start scrolling and fade out arrow
-    }, 2000);
-
   </script>
 
 
-
-<script>   
+<script>
    // Single source of truth for the hero's "scroll one screen down" motion.
    // Both the Scroll Down button and the "View work" CTA use this exact distance.
   function heroScrollDown() {
@@ -145,31 +77,32 @@ $(function () {
       });
   }
   // "View work" wires heroScrollDown() via an inline onclick in the markup.
-  document.querySelector('.scroll-down-btn').addEventListener('click', heroScrollDown);
-  // Event listener for hiding the button on scroll
-  window.addEventListener('scroll', function() {
-    var scrollPos = window.scrollY || window.pageYOffset; // Current scroll position
-    var button = document.querySelector('.scroll-down-btn');
-    
-    if (scrollPos > 100) { // If the user scrolls down more than 100 pixels
-        button.style.display = 'none'; // Hide the scroll button
-    } else {
-        button.style.display = 'flex'; // Otherwise, show it
-    }
-  });
+  var scrollDownBtn = document.querySelector('.scroll-down-btn');
+  if (scrollDownBtn) {
+    scrollDownBtn.addEventListener('click', heroScrollDown);
+    // Event listener for hiding the button on scroll
+    window.addEventListener('scroll', function() {
+      var scrollPos = window.scrollY || window.pageYOffset; // Current scroll position
+      if (scrollPos > 100) { // If the user scrolls down more than 100 pixels
+          scrollDownBtn.style.display = 'none'; // Hide the scroll button
+      } else {
+          scrollDownBtn.style.display = 'flex'; // Otherwise, show it
+      }
+    });
+  }
 
 </script>
 
 <script>
-  const row = document.querySelector('.row');
-  
-  document.addEventListener('mousemove', function(e) {
-      const mouseX = e.clientX;
-      const windowWidth = window.innerWidth;
-      const skewAmount = (mouseX / windowWidth - 0.5) * 6; // Adjust skew amount as needed
-      
-      row.style.transform = `skewY(${skewAmount}deg)`;
-  });
+  var row = document.querySelector('.row');
+  if (row) {
+    document.addEventListener('mousemove', function(e) {
+        var mouseX = e.clientX;
+        var windowWidth = window.innerWidth;
+        var skewAmount = (mouseX / windowWidth - 0.5) * 6; // Adjust skew amount as needed
+        row.style.transform = `skewY(${skewAmount}deg)`;
+    });
+  }
 </script>
 
 <script>
