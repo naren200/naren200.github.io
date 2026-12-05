@@ -1,24 +1,27 @@
 <!-- GitHub Buttons -->
 <script async defer src="https://buttons.github.io/buttons.js"></script>
 
-<!-- jQuery CDN -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-
-<!-- Popper.js CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
-
-<!-- Bootstrap JS CDN -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-
 <!-- wow.js CDN & Activation -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.js"></script>
 <script> new WOW().init(); </script>
 
-<!-- Initialize all tooltips -->
+<!-- Vanilla collapse toggler — replaces Bootstrap's collapse JS plugin (which,
+     with jQuery + Popper, we no longer load). Bootstrap CSS still styles
+     .navbar-collapse / .collapse / .show, so we only need to toggle .show on the
+     target. Delegated on document so the click still registers when it lands on
+     the inner <i class="fa-bars"> icon rather than the button itself.
+     (Tooltips now fall back to the native `title` attribute — see project-card.) -->
 <script>
-$(function () {
-    $('[data-toggle="tooltip"]').tooltip()
-})
+  document.addEventListener('click', function (e) {
+    var toggler = e.target.closest('[data-toggle="collapse"]');
+    if (!toggler) return;
+    var sel = toggler.getAttribute('data-target') || toggler.getAttribute('href');
+    if (!sel) return;
+    var target = document.querySelector(sel);
+    if (!target) return;
+    var shown = target.classList.toggle('show');
+    toggler.setAttribute('aria-expanded', String(shown));
+  });
 </script>
 
 <script>
