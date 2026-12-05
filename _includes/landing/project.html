@@ -1,67 +1,42 @@
-<div class="landing-container">
+<!-- Landing · Projects — large alternating editorial rows (the page's hero proof).
+     Renders the featured local projects (is_project_page: true) as full-bleed
+     spec-sheet rows via projects/project-row.html. The in-page viewer drawer
+     (projects/viewer.html) stays at the end so local rows open in place. -->
 
+<div class="rd-projects">
 
-<div class="card-columns m-3 mt-5">
+  {%- comment -%}
+    Featured projects, in explicit display order (`order` frontmatter, lower first).
+    We iterate the FILTERED list (is_project_page == true) rather than the full
+    collection so forloop.index / forloop.length give the true 1..N / N count for
+    the "PROJECT 01 / 03" label — non-featured pages have no `order` and would sort
+    ahead, throwing off the numbering if we counted the whole collection.
+  {%- endcomment -%}
+  {%- assign ordered_projects   = site.projects | sort: 'order' -%}
+  {%- assign featured_projects  = ordered_projects | where: 'is_project_page', true -%}
 
-  <!-- Remote Projects -->
-  {% for remote_project in page.remote_projects %}
+  {% for project in featured_projects %}
 
-    {%- for repo in site.github.public_repositories -%}
+    {%- assign project_type  = "local" -%}
+    {%- assign project_id    = project.title | slugify -%}
+    {%- assign project_img   = project.image -%}
+    {%- assign project_name  = project.title -%}
+    {%- assign project_desc  = project.description -%}
+    {%- assign project_tools = project.tools -%}
 
-      {%- if remote_project == repo.name -%}
+    {%- if project.external_url -%}
+      {%- assign project_url = project.external_url -%}
+    {%- else -%}
+      {%- assign project_url = project.url | relative_url -%}
+    {%- endif -%}
 
-        {%- assign project = repo -%}
-        {%- assign words = project.name | split: '-' -%}
-        
-        {%- capture titlecase -%}
-          {%- for word in words -%}
-            {{ word | capitalize | append: ' ' }}
-          {%- endfor -%}
-        {%- endcapture -%}
+    {%- assign project_index = forloop.index -%}
+    {%- assign project_total = forloop.length -%}
 
-        {%- assign project_type  = "remote" -%}
-        {%- assign project_id    = project.name -%}
-        {%- assign project_img   = false -%}
-        {%- assign project_name  = titlecase | strip -%}
-        {%- assign project_desc  = project.description -%}
-        {%- assign project_url   = project.html_url -%}
-        {%- assign project_tools = project.topics -%}
-
-        {% include projects/project-card.html %}
-
-      {%- endif -%}
-
-    {%- endfor -%}
+    {% include projects/project-row.html %}
 
   {% endfor %}
 
-  <!-- Local Projects — explicit display order via the `order` frontmatter field
-       (lower = first). Falls back gracefully: pages without `order` sort ahead but
-       are skipped anyway unless is_project_page is true. -->
-  {%- assign ordered_projects = site.projects | sort: 'order' -%}
-  {% for project in ordered_projects %}
-  {%- assign is_project_page   = project.is_project_page -%}
-    {% if project.is_project_page %}
-
-        {%- assign project_type  = "local" -%}
-        {%- assign project_id    = project.title | slugify -%}
-        {%- assign project_img   = project.image -%}
-        {%- assign project_name  = project.title -%}
-        {%- assign project_desc  = project.description -%}
-        {%- assign project_tools = project.tools -%}
-
-        {%- if project.external_url -%}
-          {%- assign project_url = project.external_url -%}
-        {%- else -%}
-          {%- assign project_url = project.url | relative_url -%}
-        {%- endif -%}
-
-        {% include projects/project-card.html %}
-
-      {% endif %}
-  {% endfor %}
-
-</div>
 </div>
 
 {% include projects/viewer.html %}

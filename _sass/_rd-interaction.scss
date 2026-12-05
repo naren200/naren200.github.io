@@ -1,0 +1,58 @@
+// ============================================================================
+//  LANDING REDESIGN — CONTACT-SIGNAL INTERACTION (garnish, cut-able)
+//  Lightweight pointer/live craft ONLY. No heavy engine. Everything here can be
+//  deleted without affecting layout or proof. Keep it restrained.
+//
+//  Language: "live / contact = the ONE warm point." The hero's live status dot
+//  carries the same warm contact accent as the timeline's present role and the
+//  word "body" in Connect, so the warm point reads as a single consistent idea.
+// ============================================================================
+
+// Warm "contact" pulse — the live point, matched to --rd-contact.
+@keyframes rd-contact-ping {
+  0%   { box-shadow: 0 0 0 0 var(--rd-contact-soft); }
+  70%  { box-shadow: 0 0 0 9px rgba(239,146,86,0); }
+  100% { box-shadow: 0 0 0 0 rgba(239,146,86,0); }
+}
+
+// Hero: the single live status dot goes warm (was signal-blue).
+body.landing .cred-strip .live-dot {
+  background: var(--rd-contact);
+  animation: rd-contact-ping 2.4s ease-out infinite;
+}
+
+// Pointer-contact glow: as the cursor moves over an instrument surface, a soft
+// signal bloom tracks it — content "registers" the contact like a sensor. The
+// --mx/--my custom properties are set per-element by a small pointer handler in
+// landing.html; with no JS the ::after simply never shows (opacity stays 0).
+.rd-proj__media,
+.research-card,
+.lw-card,
+.landing-uia-card__container {
+  // establish a stacking context so the glow layers correctly
+  isolation: isolate;
+}
+.rd-proj__media::after,
+.research-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    var(--rd-signal-dim),
+    transparent 60%
+  );
+  z-index: 2;
+}
+.rd-proj__media:hover::after,
+.research-card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.landing .cred-strip .live-dot { animation: none; }
+  .rd-proj__media::after,
+  .research-card::after { transition: none; }
+}

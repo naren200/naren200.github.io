@@ -1,0 +1,171 @@
+// ============================================================================
+//  rd-projects — large alternating editorial rows (the page's hero proof).
+//  Direction: precision-instrument / spec-sheet. Cool machine neutrals, data
+//  worn as data (mono), hairlines, measured negative space. Signal-blue is the
+//  only accent here — the warm --rd-contact is reserved for other sections.
+//  Tokens + mixins come from _rd-tokens.scss (imported before this file).
+// ============================================================================
+
+.rd-projects {
+  max-width: var(--rd-maxw);
+  margin: 0 auto;
+  padding: 0 var(--rd-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 110px);
+}
+
+// ── One row: two-column grid, media the wider track (~56%), body ~44% ────────
+.rd-proj {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+// Even rows flip: swap the tracks AND re-order children so the MEDIA stays the
+// wider track and simply moves to the right (body takes the narrower left).
+.rd-proj:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+
+  .rd-proj__media { order: 2; }
+  .rd-proj__body  { order: 1; }
+}
+
+// ── Media: elevated instrument card holding the image ────────────────────────
+.rd-proj__media {
+  @include rd-card;                 // layered surface, hairline, hover lift + glow
+  display: block;
+  overflow: hidden;                 // clip the hover zoom to the rounded card
+  aspect-ratio: 1.6;                // 16:10
+  width: 100%;
+  text-decoration: none;
+  // rd-card already sets border, radius, background, and the hover transition.
+
+  &:focus-visible {
+    outline: 2px solid var(--rd-signal);
+    outline-offset: 3px;
+  }
+}
+
+.rd-proj__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                // fills the 16:10 card (centered crop)
+  transition: transform .5s cubic-bezier(.22, .68, .32, 1);
+}
+
+// Subtle zoom when the row is hovered (feels like focusing an instrument).
+.rd-proj:hover .rd-proj__img { transform: scale(1.04); }
+
+// ── Body ─────────────────────────────────────────────────────────────────────
+.rd-proj__body {
+  min-width: 0;                     // let long chips / text wrap, don't blow out
+}
+
+.rd-proj__index {
+  @include rd-mono-label;
+  color: var(--rd-signal);
+  margin: 0 0 16px;
+
+  &::before { @include rd-tick(var(--rd-signal)); }
+}
+
+.rd-proj__title {
+  font-family: var(--rd-font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, calc(1rem + 1.6vw), 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--rd-ink);
+  margin: 0;
+}
+
+.rd-proj__desc {
+  color: var(--rd-ink-2);
+  font-family: var(--rd-font-body);
+  font-size: clamp(1rem, calc(.95rem + .3vw), 1.12rem);
+  line-height: 1.6;
+  max-width: 46ch;
+  margin: 16px 0 22px;
+}
+
+.rd-proj__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.rd-proj__chip {
+  font-family: var(--rd-font-mono);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: var(--rd-ink-2);
+  padding: 5px 11px;
+  border: 1px solid var(--rd-hairline);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .02);
+  white-space: nowrap;
+}
+
+.rd-proj__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rd-font-body);
+  font-weight: 600;
+  color: var(--rd-signal);
+  text-decoration: none;
+
+  .rd-proj__arrow { transition: transform .25s ease; }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--rd-signal);
+    text-decoration: none;
+  }
+  &:hover .rd-proj__arrow,
+  &:focus-visible .rd-proj__arrow { transform: translateX(5px); }
+}
+
+// ── Flagship: make the first row's title a touch larger ──────────────────────
+.rd-proj:first-child .rd-proj__title {
+  font-size: clamp(1.6rem, calc(1.1rem + 2vw), 2.5rem);
+}
+
+// ── Diagram opt-out: the Speech-LLM image is a wide (~2.35:1) architecture
+//    diagram — a cover-crop at 16:10 cuts off the pipeline endpoints. Show it
+//    whole (contain) on a slightly darker inner panel instead of cropping it.
+#speech-llm-speech-img {
+  object-fit: contain;
+  background: #0c0e11;
+  padding: 4%;
+}
+// It's a diagram, not a photo — the row-hover zoom reads as a wobble, so hold it still.
+.rd-proj:hover #speech-llm-speech-img { transform: none; }
+
+// ── Collapse to a single column (image on top) for ALL rows ≤ 900px ──────────
+@media (max-width: 900px) {
+  .rd-proj,
+  .rd-proj:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 5vw, 34px);
+  }
+
+  .rd-proj .rd-proj__media,
+  .rd-proj:nth-child(even) .rd-proj__media { order: 0; }
+
+  .rd-proj .rd-proj__body,
+  .rd-proj:nth-child(even) .rd-proj__body  { order: 1; }
+}
+
+// ── Respect reduced-motion: no image zoom, no arrow nudge ────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .rd-proj__img { transition: none; }
+  .rd-proj:hover .rd-proj__img { transform: none; }
+  .rd-proj__view .rd-proj__arrow { transition: none; }
+  .rd-proj__view:hover .rd-proj__arrow,
+  .rd-proj__view:focus-visible .rd-proj__arrow { transform: none; }
+}

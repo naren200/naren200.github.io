@@ -1,0 +1,186 @@
+// ============================================================================
+//  CONNECT — the page's closing emotional beat.
+//  Left-aligned, full-bleed, large. Precision-instrument restraint: neutrals +
+//  SIGNAL blue everywhere, with the single WARM point of contact reserved for
+//  one word — "body" — the one place the thesis touches the reader.
+//  Outer <section class="rd-section rd-connect-section" id="contact"> and its
+//  ground/padding/seam come from _rd-base.scss; this file styles the inner
+//  content only. Scoped under body.landing so nothing leaks to other pages.
+// ============================================================================
+
+body.landing .rd-connect-section {
+
+  // Left-aligned inner column on the shared rhythm.
+  .rd-connect__inner {
+    max-width: var(--rd-maxw);
+    margin: 0 auto;
+    padding: 0 var(--rd-gutter);
+    width: 100%;
+    text-align: left;
+  }
+
+  // ── Kicker — mono label with a signal tick, same grammar as section heads ──
+  .rd-connect__kicker {
+    @include rd-mono-label;
+    display: flex;
+    align-items: center;
+    color: var(--rd-signal);
+    margin: 0 0 20px;
+    &::before { @include rd-tick(var(--rd-signal)); }
+  }
+
+  // ── Thesis — the statement that has to land ────────────────────────────────
+  .rd-connect__thesis {
+    font-family: var(--rd-font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, calc(1.2rem + 3.5vw), 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--rd-ink);
+    max-width: 18ch;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  // "mind" — what everyone else chases: present but de-emphasised.
+  .rd-connect__mind {
+    color: var(--rd-ink-2);
+  }
+
+  // "body" — the ONE warm point of contact. A thin copper underline + a glow
+  // that barely registers. Kept on one line so the rule never breaks mid-word.
+  .rd-connect__warm {
+    color: var(--rd-contact);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-color: var(--rd-contact-soft);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    text-shadow: 0 0 22px var(--rd-contact-dim);
+  }
+
+  // ── Sub-line — the invitation, quieter and set as body prose ───────────────
+  .rd-connect__sub {
+    font-family: var(--rd-font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--rd-ink-2);
+    max-width: 52ch;
+    margin: 24px 0 32px;
+  }
+
+  // ── Actions — one unmissable primary + a quiet secondary, left-aligned ─────
+  .rd-connect__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin: 0;
+  }
+
+  // Primary CTA: a solid signal-blue button — the single loudest action.
+  .rd-connect__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 28px;
+    border-radius: 12px;
+    background: var(--rd-signal);
+    color: #06121f;
+    font-family: var(--rd-font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .25s cubic-bezier(.22,.68,.32,1),
+                box-shadow .25s ease, filter .2s ease;
+
+    i { font-size: .95em; }
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -16px var(--rd-signal-soft),
+                  0 0 0 1px var(--rd-signal-soft);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--rd-signal);
+      outline-offset: 3px;
+    }
+  }
+
+  // Secondary: résumé — a quiet link that defers to the button.
+  .rd-connect__resume {
+    font-family: var(--rd-font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--rd-ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: color .2s ease, border-color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--rd-signal);
+      border-bottom-color: var(--rd-signal-soft);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--rd-signal);
+      outline-offset: 3px;
+    }
+  }
+
+  // ── Footer group — actions, socials, copyright stacked under the thesis ────
+  .rd-connect__foot {
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+
+  // ── Socials — muted ink, hover resolves to signal ─────────────────────────
+  .rd-connect__social {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .rd-connect__social-link {
+    display: inline-flex;
+    font-size: 21px;
+    line-height: 1;
+    color: var(--rd-ink-3);
+    text-decoration: none;
+    transition: color .2s ease, transform .2s ease;
+
+    &:hover,
+    &:focus-visible { color: var(--rd-signal); transform: translateY(-2px); }
+    &:focus-visible {
+      outline: 2px solid var(--rd-signal);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+  }
+
+  // ── Copyright — tiny machined footnote, on a faint hairline ────────────────
+  .rd-connect__copy {
+    @include rd-mono-label;
+    font-size: .68rem;
+    color: #4a525a;
+    margin: 34px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--rd-hairline);
+  }
+
+  // ── Reduced motion — kill the lift transforms, keep colour feedback ────────
+  @media (prefers-reduced-motion: reduce) {
+    .rd-connect__cta,
+    .rd-connect__social-link {
+      transition: filter .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .rd-connect__cta:hover,
+    .rd-connect__cta:focus-visible,
+    .rd-connect__social-link:hover,
+    .rd-connect__social-link:focus-visible { transform: none; }
+  }
+}

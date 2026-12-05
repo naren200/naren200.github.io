@@ -1,0 +1,138 @@
+// ============================================================================
+//  LANDING REDESIGN — BASE SCAFFOLD
+//  Section rhythm, the shared instrument section-header, the asymmetric About
+//  block, and global left-alignment for everything below the hero.
+//  Depends on _rd-tokens.scss. Everything here is scoped to body.landing so it
+//  cannot leak onto other pages (Experience, project pages, blog).
+// ============================================================================
+
+body.landing {
+  font-family: var(--rd-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+// The region below the hero gets a layered near-black ground (never flat #000),
+// so sections read as surfaces with depth, not a void.
+body.landing .idcontainer ~ * { position: relative; z-index: 1; }
+
+// ── Section scaffold ─────────────────────────────────────────────────────────
+.rd-section {
+  position: relative;
+  background: var(--rd-ground);
+  padding: clamp(68px, 9vw, 128px) 0;
+  text-align: left;
+  // hairline seam between stacked sections
+  border-top: 1px solid var(--rd-hairline);
+}
+.rd-section--alt { background: var(--rd-ground-2); }
+// the first section below the hero fades out of pure black, no hard seam
+.rd-section--first { border-top: none; }
+
+.rd-wrap {
+  max-width: var(--rd-maxw);
+  margin: 0 auto;
+  padding: 0 var(--rd-gutter);
+  width: 100%;
+}
+.rd-wrap--narrow { max-width: var(--rd-maxw-narrow); }
+
+// ── Shared section header (see _includes/landing/section-head.html) ───────────
+.rd-sec-head { margin-bottom: clamp(32px, 4vw, 56px); max-width: 60ch; }
+.rd-sec-label {
+  @include rd-mono-label;
+  display: flex;
+  align-items: center;
+  color: var(--rd-signal);
+  margin-bottom: 18px;
+  &::before { @include rd-tick(var(--rd-signal)); }
+}
+.rd-sec-title {
+  font-family: var(--rd-font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, calc(1.1rem + 2.6vw), 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--rd-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.rd-sec-lede {
+  margin: 20px 0 0;
+  max-width: 54ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--rd-ink-2);
+}
+
+// ── ABOUT — asymmetric two-column (label/title left, prose right) ─────────────
+.rd-about .rd-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+}
+.rd-about__lead {
+  position: sticky;
+  top: 120px;
+}
+.rd-about__kicker {
+  @include rd-mono-label;
+  display: flex;
+  align-items: center;
+  color: var(--rd-signal);
+  margin-bottom: 18px;
+  &::before { @include rd-tick(var(--rd-signal)); }
+}
+.rd-about__title {
+  font-family: var(--rd-font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, calc(1rem + 2vw), 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--rd-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.rd-about__body {
+  font-size: clamp(1.15rem, calc(0.95rem + 0.7vw), 1.5rem);
+  line-height: 1.5;
+  color: var(--rd-ink-2);
+  max-width: 40ch;
+}
+.rd-about__body p { margin: 0 0 1.1em; }
+.rd-about__body p:last-child { margin-bottom: 0; }
+// The opening line reads as the strongest statement.
+.rd-about__body p:first-child { color: var(--rd-ink); font-weight: 500; }
+.rd-about__body em { color: var(--rd-ink); font-style: italic; }
+.rd-about__body strong { color: var(--rd-ink); font-weight: 600; }
+
+// A thin signal/contact meta-row under the prose: three facts worn as data.
+.rd-about__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rd-hairline);
+}
+.rd-about__stat { display: flex; flex-direction: column; gap: 4px; }
+.rd-about__stat b {
+  font-family: var(--rd-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rd-ink);
+  letter-spacing: -0.01em;
+}
+.rd-about__stat span { @include rd-mono-label; font-size: .64rem; }
+
+@media (max-width: 860px) {
+  .rd-about .rd-wrap { grid-template-columns: 1fr; gap: 26px; }
+  .rd-about__lead { position: static; }
+}
+
+// ── Experience / Projects section-local tweaks ───────────────────────────────
+// The timeline and project rows bring their own inner widths; the section just
+// supplies the header + ground. Keep the legacy "Full Experience" CTA aligned.
+.rd-section .lw-more { text-align: left; margin-top: 34px; }
+.rd-section .lw-more .lw-more-btn { border-radius: 10px; }

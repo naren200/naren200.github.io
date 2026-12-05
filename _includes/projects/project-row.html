@@ -1,0 +1,46 @@
+<!-- Landing · one Projects row — large alternating editorial spec-sheet row.
+     Consumes vars set by landing/project.html:
+       project_type (always "local" on the landing), project_id, project_img,
+       project_name, project_desc, project_tools, project_url,
+       project_index (1-based), project_total.
+     Local rows open in the in-page viewer drawer: both the media and the
+     "View project" link carry class="custom-project-link" + data-viewer-*,
+     which projects/viewer.html binds. The -img / -name / -desc ids are
+     preserved for any script that references them. -->
+
+<article class="rd-proj rd-reveal">
+
+  <a class="rd-proj__media custom-project-link"
+     href="{{ project_url }}"
+     {%- if project_type == "local" %} data-viewer-url="{{ project_url }}" data-viewer-title="{{ project_name | escape }}"{%- else %} target="_blank" rel="noopener"{%- endif %}
+     aria-label="View project: {{ project_name | escape }}" tabindex="-1">
+    {%- if project_img -%}
+    <img id="{{ project_id }}-img" class="rd-proj__img" src="{{ project_img }}" alt="{{ project_name }}" loading="lazy" />
+    {%- endif -%}
+  </a>
+
+  <div class="rd-proj__body">
+
+    <p class="rd-proj__index">Project {{ project_index | prepend: '0' | slice: -2, 2 }} / {{ project_total | prepend: '0' | slice: -2, 2 }}</p>
+
+    <h3 id="{{ project_id }}-name" class="rd-proj__title">{{ project_name }}</h3>
+
+    <p id="{{ project_id }}-desc" class="rd-proj__desc">{{ project_desc }}</p>
+
+    {%- if project_tools and project_tools != empty -%}
+    <div class="rd-proj__chips">
+      {%- for tool in project_tools -%}
+      <span class="rd-proj__chip">{{ tool }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    <a class="rd-proj__view custom-project-link"
+       href="{{ project_url }}"
+       {%- if project_type == "local" %} data-viewer-url="{{ project_url }}" data-viewer-title="{{ project_name | escape }}"{%- else %} target="_blank" rel="noopener"{%- endif %}>
+      View project <span class="rd-proj__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+
+  </div>
+
+</article>

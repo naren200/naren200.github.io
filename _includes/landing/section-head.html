@@ -1,0 +1,14 @@
+{% comment %}
+  Shared instrument-style section header.
+  Params:
+    label — short uppercase kicker (mono, tracked)   e.g. "Experience"
+    title — the section title (display face)          e.g. "Where I've shipped"
+    lede  — optional one-line intro under the title
+    id    — optional id for the <header>
+  Left-aligned by default; width is governed by the enclosing .rd-wrap.
+{% endcomment %}
+<header class="rd-sec-head"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  <span class="rd-sec-label">{{ include.label }}</span>
+  <h2 class="rd-sec-title">{{ include.title }}</h2>
+  {% if include.lede %}<p class="rd-sec-lede">{{ include.lede }}</p>{% endif %}
+</header>

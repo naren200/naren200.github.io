@@ -18,4 +18,13 @@
         "theme-dark",
         "news",
         "work",
-        "about";
+        "about",
+        // ── Landing redesign (instrument direction) — appended last so these
+        //    override the legacy landing rules on equal specificity. ──────────
+        "rd-tokens",
+        "rd-base",
+        "rd-projects",
+        "rd-connect",
+        "rd-research",
+        "rd-timeline",
+        "rd-interaction";

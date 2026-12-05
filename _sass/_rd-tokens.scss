@@ -1,0 +1,111 @@
+// ============================================================================
+//  LANDING REDESIGN — "INSTRUMENT" DESIGN CONTRACT
+//  Single source of truth for the redesigned landing page below the hero.
+//  Direction: a precision-measurement interface. Cool machine neutrals, data
+//  worn as data (mono), hairline grid, measured negative space, ONE warm point
+//  of contact. Imported before every rd-* section partial, so the tokens and
+//  mixins defined here are available to all of them.
+//
+//  Accent discipline (brand.md):
+//   • SIGNAL (cool blue) = proof / active / data. Reuses the legacy --accent.
+//     Keep it for proof tokens, links, metrics, the timeline — unchanged.
+//   • CONTACT (warm) = the ONE warm point. Used ONLY at live/contact moments:
+//     the live status dot, the word "body" in Connect, the cursor-contact glow.
+//     Never sprinkled. Scarcity is the whole metaphor.
+// ============================================================================
+
+:root {
+  // ── Type families ────────────────────────────────────────────────────────
+  --rd-font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --rd-font-body:    "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --rd-font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+
+  // ── Layered machine neutrals (depth, never flat #000 below the hero) ───────
+  --rd-ground:     #0a0b0d;   // section ground
+  --rd-ground-2:   #0c0e11;   // alternating band
+  --rd-surface:    #111318;   // raised card
+  --rd-surface-2:  #16191f;   // higher card / hover
+  --rd-hairline:        rgba(255,255,255,.08);
+  --rd-hairline-strong: rgba(255,255,255,.15);
+
+  // ── Signal (cool) — proof / active. Aligned with legacy --accent. ──────────
+  --rd-signal:      #4ea1ff;
+  --rd-signal-soft: rgba(78,161,255,.38);
+  --rd-signal-dim:  rgba(78,161,255,.14);
+
+  // ── Contact (warm) — the single warm point of contact. Use sparingly. ──────
+  --rd-contact:      #ef9256;         // copper-amber
+  --rd-contact-soft: rgba(239,146,86,.34);
+  --rd-contact-dim:  rgba(239,146,86,.12);
+
+  // ── Ink ────────────────────────────────────────────────────────────────────
+  --rd-ink:    #f4f5f6;
+  --rd-ink-2:  #a9b1b8;
+  --rd-ink-3:  #767f88;
+
+  // ── Rhythm ─────────────────────────────────────────────────────────────────
+  --rd-maxw:   1180px;
+  --rd-maxw-narrow: 820px;
+  --rd-gutter: clamp(22px, 6vw, 80px);
+  --rd-radius: 14px;
+}
+
+// ── Shared mixins ────────────────────────────────────────────────────────────
+
+// Elevated instrument card: layered surface, hairline, subtle top sheen,
+// signal-blue contact edge that strengthens on hover (lift + glow).
+@mixin rd-card {
+  position: relative;
+  background: var(--rd-surface);
+  border: 1px solid var(--rd-hairline);
+  border-radius: var(--rd-radius);
+  transition: transform .3s cubic-bezier(.22,.68,.32,1),
+              border-color .25s ease, box-shadow .3s ease, background .25s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--rd-hairline-strong);
+    background: var(--rd-surface-2);
+    box-shadow: 0 22px 50px -28px rgba(0,0,0,.8),
+                0 0 0 1px var(--rd-signal-dim);
+  }
+}
+
+// Mono data label — metrics, units, artifact names, dates, kickers.
+@mixin rd-mono-label {
+  font-family: var(--rd-font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rd-ink-3);
+}
+
+// A short mono leader rule used beside kickers ( "— LABEL" machined tick ).
+@mixin rd-tick($color: var(--rd-signal)) {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: $color;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+// ── Reveal system (scroll-in) — driven by the observer in landing.html. ──────
+// Any top-level block tagged `.rd-reveal` starts hidden (only when JS is on)
+// and settles in when it enters view. Degrades to visible with no JS.
+@keyframes rd-reveal-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+html.js body.landing .rd-reveal { opacity: 0; transform: translateY(18px); }
+.rd-reveal.reveal-visible,
+.rd-reveal.rd-revealed {
+  animation: rd-reveal-in .7s cubic-bezier(.22,.68,.32,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js body.landing .rd-reveal { opacity: 1 !important; transform: none !important; }
+  .rd-reveal.reveal-visible,
+  .rd-reveal.rd-revealed { animation: none !important; }
+}

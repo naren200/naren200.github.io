@@ -1,5 +1,8 @@
 _site/*
 .jekyll-metadata
+.jekyll-cache/
+*.log
+.logo-backups/
 
 # SSH keys and other secrets — never commit these
 id_rsa

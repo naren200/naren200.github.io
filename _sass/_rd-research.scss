@@ -1,0 +1,96 @@
+// ============================================================================
+//  RESEARCH — instrument direction (BODY ONLY)
+//  The section wrapper + header come from _layouts/landing.html; this partial
+//  styles only the body: one primary peer-reviewed card (left-aligned, venue
+//  worn as a mono citation/spec label) and a single subordinate "Earlier work"
+//  line beneath it. De-weighted, precision-instrument — no warm --rd-contact.
+//
+//  Imported AFTER _landing.scss, so these single-class selectors override the
+//  legacy .research-* rules on equal specificity (source order breaks the tie).
+//  Nested shapes below mirror the legacy selectors' specificity exactly so no
+//  legacy --accent / --ink-2 / --hairline value leaks through.
+// ============================================================================
+
+// ── Primary peer-reviewed card ───────────────────────────────────────────────
+.research-card {
+  @include rd-card;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 34px);
+}
+
+// Venue as a machined mono label (reads like a citation/spec line).
+// display:block is explicit — rd-mono-label doesn't set it, and the <span>
+// needs block/inline-block for margin-bottom to apply.
+.research-venue {
+  @include rd-mono-label;
+  display: block;
+  margin-bottom: 14px;
+  letter-spacing: .12em;
+  color: var(--rd-signal);
+}
+
+.research-card__title {
+  margin: 0 0 10px;
+  font-family: var(--rd-font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, calc(1rem + .8vw), 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--rd-ink);
+}
+
+.research-card__meta {
+  margin: 0 0 14px;
+  font-family: var(--rd-font-mono);
+  font-size: .8rem;
+  color: var(--rd-ink-3);
+
+  strong { color: var(--rd-ink-2); font-weight: 600; }
+}
+
+.research-card__desc {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--rd-ink-2);
+}
+
+// Signal-blue proof link; underline grows on hover, arrow nudges.
+// align-self:flex-start keeps it tight to its text inside the flex column
+// (set explicitly, not inherited from legacy).
+.research-card__cta {
+  align-self: flex-start;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--rd-signal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
+
+  &:hover { border-bottom-color: var(--rd-signal); }
+
+  span { display: inline-block; transition: transform .2s ease; }
+  &:hover span { transform: translateX(3px); }
+}
+
+// ── Subordinate "Earlier work" line — muted, not co-equal with the card ───────
+.research-earlier {
+  margin-top: 18px;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--rd-ink-3);
+
+  a {
+    color: var(--rd-ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rd-hairline);
+    transition: color .2s ease, border-color .2s ease;
+
+    &:hover { color: var(--rd-signal); border-bottom-color: var(--rd-signal-soft); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-card__cta:hover span { transform: none; }
+}

@@ -1,0 +1,124 @@
+// ============================================================================
+//  LANDING REDESIGN — EXPERIENCE TIMELINE ("instrument" polish)
+//  CSS-ONLY overrides of the legacy .lw-* timeline (defined in _landing.scss,
+//  the "// PROFESSIONAL EXPERIENCE" block). No markup changes — the timeline
+//  HTML is shared with the standalone /experience/ page.
+//
+//  Imported AFTER _landing.scss, so rules here win on equal specificity.
+//  Scope is strictly .lw-* (and the .lw-card.landing-uia-card__container pairing
+//  that every timeline / experience card carries) — nothing else is touched.
+//
+//  Accent discipline (brand.md): the spine, every node dot, the year ruler and
+//  the duration bars stay SIGNAL blue (proof / data / the cool time axis). The
+//  ONE warm point of contact is the single present / live role — its NOW badge
+//  and its node dot on the spine. Nothing else goes warm.
+//
+//  CASCADE NOTE — several rules below tie on specificity, so intra-file source
+//  ORDER decides them. Two orderings are load-bearing (no build catches a flip):
+//    • base .lw-card.landing-uia-card__container MUST precede .lw-hero .lw-card
+//      (both (0,2,0) !important on hero background; hero must come later to win).
+//    • the prefers-reduced-motion block MUST come AFTER .lw-now::before's
+//      animation rule (both (0,1,1); the later one wins → it kills the pulse).
+// ============================================================================
+
+// ── Warm "contact" pulse for the live NOW badge ─────────────────────────────
+// Self-contained on purpose: _rd-interaction.scss defines an identical
+// `rd-contact-ping` but declares itself "garnish, cut-able", so the timeline
+// owns its own keyframe rather than depending on a throwaway partial.
+@keyframes lw-contact-ping {
+  0%   { box-shadow: 0 0 0 0 var(--rd-contact-soft); }
+  70%  { box-shadow: 0 0 0 9px rgba(239,146,86,0); }
+  100% { box-shadow: 0 0 0 0 rgba(239,146,86,0); }
+}
+
+// 1 ─ DATES → mono data labels ───────────────────────────────────────────────
+// Keep the legacy uppercase + small size; retone to the mono "data worn as data"
+// language. (On the landing timeline dates live on the spine; this renders on
+// the /experience/ page's education + publication cards and any .lw-small tier.)
+.lw-date,
+.lw-small .lw-date {
+  font-family: var(--rd-font-mono);
+  letter-spacing: .08em;
+  color: var(--rd-ink-3);
+}
+
+// 2 ─ TITLES → display family, for parity with the rest of the redesign ───────
+// .lw-company stays SIGNAL and .lw-key stays SIGNAL (proof) — intentionally
+// left untouched here.
+.lw-title {
+  font-family: var(--rd-font-display);
+  letter-spacing: -0.01em;
+}
+
+// 3 ─ CARDS → cleaner instrument surfaces ─────────────────────────────────────
+// Legacy .landing-uia-card__container paints its background with !important, so
+// the override needs !important too — sanctioned, the rule we override already
+// uses it. Scoped to .lw-card.* so only timeline / experience cards are hit.
+.lw-card.landing-uia-card__container {
+  background: var(--rd-surface) !important;
+  border-color: var(--rd-hairline);
+}
+.lw-card.landing-uia-card__container:hover {
+  // keep the legacy hover lift (transform) + the signal-dim glow; only retone
+  // the surface + border to the instrument tokens.
+  background: var(--rd-surface-2) !important;
+  border-color: var(--rd-hairline-strong);
+}
+
+// HERO tier — stays the emphasized headline tier, retuned to tokens: raised
+// surface + a faint SIGNAL wash, a signal hairline, 14px radius. MUST sit after
+// the base card rule above so it wins the (0,2,0) !important background tie.
+.lw-hero .lw-card {
+  border-radius: 14px;
+  border-color: var(--rd-signal-soft);
+  background:
+    radial-gradient(130% 130% at 100% 0, var(--rd-signal-dim), transparent 58%),
+    var(--rd-surface) !important;
+  box-shadow: 0 0 0 1px var(--rd-signal-dim),
+              0 26px 60px -40px var(--rd-signal-soft);
+}
+.lw-hero .lw-card:hover {
+  // hold the signal identity on hover (the lift + legacy glow give the feedback)
+  // and keep the wash from being flattened by the base hover's !important.
+  border-color: var(--rd-signal-soft);
+  background:
+    radial-gradient(130% 130% at 100% 0, var(--rd-signal-dim), transparent 58%),
+    var(--rd-surface-2) !important;
+}
+
+// 4 ─ THE ONE WARM POINT — the present / live role ────────────────────────────
+// Only this single point is warm; the spine, connectors and bars stay SIGNAL.
+
+// NOW badge: text + dot go warm. It nests inside .lw-title, so without an own
+// family it would inherit the display font above — pin it to mono so the live
+// status reads as a data chip.
+.lw-now {
+  color: var(--rd-contact);
+  font-family: var(--rd-font-mono);
+}
+.lw-now::before {
+  background: var(--rd-contact);
+  box-shadow: 0 0 0 0 var(--rd-contact-soft); // warm baseline (shows if static)
+  animation: lw-contact-ping 2.4s ease-out infinite;
+}
+
+// Present node dot on the spine: a steady warm contact point. The legacy
+// node-glow keyframe hardcodes blue AND cycles the dot's background, which would
+// fight the warm fill — so disable it and use a static warm glow instead
+// (a steady warm contact point is the intent).
+.lw-present::before {
+  border-color: var(--rd-contact);
+  background: var(--rd-contact);
+  box-shadow: 0 0 0 5px var(--rd-contact-dim), 0 0 16px var(--rd-contact-soft);
+  animation: none;
+}
+// .lw-present::after (connector tick) and .lw-present .lw-bar stay SIGNAL blue —
+// the spine and the duration bars remain the cool data axis. Left untouched.
+
+// 6 ─ Honor reduced motion ────────────────────────────────────────────────────
+// Re-assert here: the legacy reduced-motion block in _landing.scss is imported
+// BEFORE this partial, so our later .lw-now::before animation rule would
+// otherwise re-enable the pulse. MUST come after that rule (see CASCADE NOTE).
+@media (prefers-reduced-motion: reduce) {
+  .lw-now::before { animation: none; }
+}

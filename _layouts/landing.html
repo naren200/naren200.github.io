@@ -54,206 +54,76 @@
             </button>
         </div>
     
-        <div class="content about-me" id="o-estudio">
+    <main class="rd-main">
 
-        <!--
-        <div>
-        <i><h3 class="experience-page-heading" style="text-align: center; color: #fff !important;">
-        Actively interviewing for Contract & full-time role in Robotics, ML, RL, AI, and Vision</h3><br></i>
+      <!-- ABOUT — asymmetric: label/title left, prose + data right -->
+      <section class="rd-section rd-section--first rd-about" id="o-estudio">
+        <div class="rd-wrap rd-reveal">
+          <div class="rd-about__lead">
+            <span class="rd-about__kicker">About</span>
+            <h2 class="rd-about__title">The integrator,<br>not the inventor.</h2>
+          </div>
+          <div class="rd-about__col">
+            <div class="rd-about__body">
+              <p>I take fragile, still-unproven sensing research and make a real robot actually <em>use</em> it.</p>
+              <p>First robotics hire at a UC&nbsp;Berkeley spin-out building tactile sensing for humanoids. Two robotics startups deep, published at IEEE&nbsp;ACC&#39;24. I care about the half of robotics that breaks the moment a model meets real hardware.</p>
+            </div>
+            <div class="rd-about__meta">
+              <div class="rd-about__stat"><b>2</b><span>Robotics startups</span></div>
+              <div class="rd-about__stat"><b>IEEE&nbsp;ACC&#39;24</b><span>Published</span></div>
+              <div class="rd-about__stat"><b>End&#8209;to&#8209;end</b><span>Sensing stack</span></div>
+            </div>
+          </div>
         </div>
-        -->
+      </section>
 
-        <h1 class="about-me-page-heading" style="text-align: center;">ABOUT ME</h1>
-
-        <!-- OLD pipe-delimited LinkedIn-headline bio — commented out pending replacement prose
-        <div class="about-me-text">
-        <p><strong>Robotics & ML Engineer | MS in Robotics & AI (RL, ML Courses) | Research in Multi-Agent Control | 2+ yrs in fast-paced startups |
-          First robotics engineer building tactile sensing systems for humanoid robots at a Berkeley spin-out |
-          Published researcher (IEEE ACC'24, I-4AM'22) | Integrating AI frameworks, ROS architectures, embedded electronics for field-ready solutions.</strong></p>
+      <!-- EXPERIENCE -->
+      <section class="rd-section rd-section--alt" id="experience">
+        <div class="rd-wrap">
+          {% include landing/section-head.html label="Experience" title="Where I've shipped" lede="Three robotics teams, newest first — the physical layer where models meet hardware." %}
         </div>
-        -->
-
-        <div class="about-me-text">
-        <p>I take fragile, still-unproven sensing research and make a real robot actually <em>use</em> it &mdash; the integrator, not the inventor.</p>
-        <p>First robotics hire at a UC&nbsp;Berkeley spin-out building tactile sensing for humanoids. Two robotics startups deep, published at IEEE&nbsp;ACC&#39;24. I care about the half of robotics that breaks the moment a model meets real hardware.</p>
+        <div class="rd-reveal">
+          {% include landing/work-exp.html %}
+          <div class="rd-wrap">
+            <div class="lw-more">
+              <a class="lw-more-btn" href="{{ '/experience/' | absolute_url }}">Full Experience &rarr;</a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <br>
+      <!-- RESEARCH -->
+      <section class="rd-section" id="research">
+        <div class="rd-wrap rd-wrap--narrow">
+          {% include landing/section-head.html label="Research" title="Peer-reviewed work" lede="Multi-agent control, plus earlier autonomous-robotics research." %}
+          <div class="rd-reveal">
+            {% include landing/research.html %}
+          </div>
+        </div>
+      </section>
 
-        <!-- Awards logo strip (eYantra / IIT Bombay offer / IIT Patna BTP) — hidden pending stronger, higher-signal proof
-        <ul class="about-me-awards">
-        <li class="about-me-award">
-        <a href="https://naren200.github.io/pdfs/eyrc_certificate.pdf">
-        <img src="../imgs/landing/eyrc.png" alt="eYantra">
-        </a>
-        </li>
-        <li class="about-me-award">
-        <a href="https://naren200.github.io/imgs/news/eysip_internshipoffer.png">
-        <img src="../imgs/landing/eysip.png " alt="IITBombayOffer">
-        </a>
-        </li>
-        <li class="about-me-award">
-        <a href="https://naren200.github.io/projects/btechproj#outcomes">
-        <img src="../imgs/landing/btp.png" alt="BTPSEMIFINALISTS">
-        </a>
-        </li>
-        </ul>
-        -->
+      <!-- PROJECTS -->
+      <section class="rd-section rd-section--alt" id="projects">
+        <div class="rd-wrap">
+          {% include landing/section-head.html label="Projects" title="Physical AI, not slideware" lede="Getting intelligence out of the notebook and onto real hardware that has to survive the real world." %}
+        </div>
+        {% include landing/project.html %}
+      </section>
 
-  </body>
+      <!-- CONNECT -->
+      <section class="rd-section rd-connect-section" id="contact">
+        {% include landing/footer.html %}
+      </section>
 
+    </main>
 
-    <br><h1 class="experience-page-heading" style="text-align: center; color: #fff !important;">PROFESSIONAL EXPERIENCE</h1><br>
-    {% include landing/work-exp.html %}
-
-    {% include landing/research.html %}
-
-    <div class="lw-more">
-      <a class="lw-more-btn" href="{{ '/experience/' | absolute_url }}">Full Experience &rarr;</a>
-    </div>
-
-    <br><h1 class="project-page-heading" style="text-align: center; color: #fff !important;">PROJECTS</h1>
-    <p class="section-lede">Physical AI, not slideware &mdash; getting intelligence out of the notebook and onto real hardware that has to survive the real world.</p>
-    {% include landing/project.html %} <br>
-
-  <section class="landing-footer">
-    <br><h1 class="contact-page-heading" style="text-align: center; color: #fff !important;">CONNECT</h1>
-    {% include landing/footer.html %}
-  </section>
-  
   <!-- Sticky ask: always one click away once the hero scrolls off -->
   <a class="talk-pill" href="#contact" aria-label="Let's talk — jump to contact">
     <span class="talk-pill__dot" aria-hidden="true"></span>Let&rsquo;s talk
   </a>
 
   <br><br>
-  <script>
-    // Smooth in-page anchor scrolling, driven per-frame so the on-scroll
-    // navbar handler below can't interrupt it (native CSS smooth-scroll here
-    // gets aborted ~1/4 of the way). Re-asserts the scroll position every
-    // frame until it reaches the target.
-    (function () {
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function tweenTo(targetY, duration) {
-        var startY = window.pageYOffset;
-        var delta = targetY - startY;
-        var start = null;
-        function step(ts) {
-          if (start === null) start = ts;
-          var p = Math.min(1, (ts - start) / duration);
-          var eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          window.scrollTo(0, startY + delta * eased);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-
-      // Capture phase so this runs before any other handler can stop the
-      // event from bubbling, and before the native jump/smooth-scroll fires.
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('a[href^="#"]');
-        if (!link) return;
-        var id = link.getAttribute('href');
-        if (id === '#' || id.length < 2) return;
-        var target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        history.pushState(null, '', id);
-        if (reduceMotion) {
-          target.scrollIntoView();
-        } else {
-          tweenTo(target.getBoundingClientRect().top + window.pageYOffset, 600);
-        }
-      }, true);
-    })();
-  </script>
-
-  <script>
-    var lastScrollTop = 0;
-    var navbar = document.querySelector(".navbar");
-    var talkPill = document.querySelector(".talk-pill");
-    navbar.style.position = "absolute";
-    navbar.style.top = "-100px";
-
-    window.addEventListener("scroll", function() {
-      var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-      if (currentScroll > 900) {
-        // Scroll down past 900px, fix the navbar
-        navbar.style.position = "fixed";
-        navbar.style.top = "0";
-        navbar.style.transition = "top 0.5s ease"; // Add transition effect
-      } else {
-        // Scroll up or not past 700px, hide the navbar
-        navbar.style.position = "absolute";
-        navbar.style.top = "-100px";
-        navbar.style.transition = "none"; // Remove transition effect
-
-      }
-
-      // Reveal the sticky "Let's talk" pill once the hero has scrolled off.
-      if (talkPill) {
-        talkPill.classList.toggle("talk-pill--visible", currentScroll > 700);
-      }
-
-      lastScrollTop = currentScroll;
-    });
-  </script>
-
-
-  <script>
-    // Scroll-reveal: content arrives as it enters view instead of sitting
-    // static on load. Staggered per sibling group (cards reveal in sequence,
-    // not all at once) — a small nod to the sensor-signal theme.
-    (function () {
-      var groups = [
-        document.querySelectorAll('.landing-uia-card__container'),
-        document.querySelectorAll('.landing-project.landing-card'),
-        document.querySelectorAll('.connect-text, .connect-chamada')
-      ];
-
-      function revealAll() {
-        groups.forEach(function (list) {
-          list.forEach(function (el) { el.classList.add('reveal-visible'); });
-        });
-      }
-
-      try {
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-          revealAll();
-          return;
-        }
-
-        var observer = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-        groups.forEach(function (list) {
-          list.forEach(function (el, i) {
-            el.style.animationDelay = (i * 90) + 'ms';
-            observer.observe(el);
-          });
-        });
-
-        // Safety net: if the observer never fires for some element (browser
-        // quirk, stalled main thread, an element that never crosses the
-        // threshold), reveal everything after a grace period so content can
-        // never be left permanently invisible. Idempotent — already-revealed
-        // elements are unaffected.
-        setTimeout(revealAll, 3000);
-      } catch (e) {
-        // Never let a reveal failure leave content stuck invisible.
-        revealAll();
-      }
-    })();
-  </script>
+  <script src="{{ '/assets/js/landing.js' | relative_url }}" defer></script>
 
   {% include analytics.html %}
   {% include scripts.html %}
@@ -267,6 +137,7 @@
   }
 </style>
 
+</body>
 </html>
 
 
