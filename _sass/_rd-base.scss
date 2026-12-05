@@ -13,8 +13,11 @@ body.landing {
 }
 
 // The region below the hero gets a layered near-black ground (never flat #000),
-// so sections read as surfaces with depth, not a void.
-body.landing .idcontainer ~ * { position: relative; z-index: 1; }
+// so sections read as surfaces with depth, not a void. Excludes .talk-pill: the
+// sticky CTA is a sibling of .idcontainer but must keep its own position:fixed
+// (this blanket's 0,0,2,1 would otherwise out-specify the pill's position and
+// drop it into normal flow, rendering it as a full-width bar).
+body.landing .idcontainer ~ *:not(.talk-pill) { position: relative; z-index: 1; }
 
 // ── Section scaffold ─────────────────────────────────────────────────────────
 .rd-section {

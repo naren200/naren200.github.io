@@ -19,8 +19,14 @@
         "news",
         "work",
         "about",
-        // ── Landing redesign (instrument direction) — appended last so these
-        //    override the legacy landing rules on equal specificity. ──────────
+        // ── Landing redesign (instrument direction) — appended last. ──────────
+        //    Source order is load-bearing here: rd-research and rd-timeline
+        //    redefine several selectors that ALSO exist in legacy _landing.scss
+        //    at identical specificity (e.g. .research-card, .research-venue,
+        //    .research-card__title, .research-earlier a, .lw-title, .lw-now,
+        //    .lw-small .lw-date). Because specificity ties, whichever loads last
+        //    wins — so these must stay imported AFTER "landing". Do not reorder.
+        //    (Most rd-* rules use net-new .rd-* classes and don't collide.) ────
         "rd-tokens",
         "rd-base",
         "rd-projects",
